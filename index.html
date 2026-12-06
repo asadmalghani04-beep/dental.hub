@@ -285,6 +285,10 @@
               <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase">Kot Addu</span>
             </div>
             <p class="text-xs text-slate-600 font-medium truncate">3 Specialists • Main Commercial Area, Kot Addu</p>
+            <p class="text-[11px] font-semibold text-primary mt-0.5 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px]">schedule</span>
+              <span>4–9 PM (Thu Closed • Sun 10 AM–3 PM)</span>
+            </p>
           </div>
         </div>
         <span id="portalCheckKotAddu" class="material-symbols-outlined text-primary text-2xl flex-shrink-0">check_circle</span>
@@ -300,6 +304,10 @@
               <span class="px-2 py-0.5 rounded-full bg-[#6b442a] text-white text-[10px] font-bold uppercase">Multan</span>
             </div>
             <p class="text-xs text-slate-600 font-medium truncate">2 Specialists • Shop 30, Metro Plaza, CHM Chowk</p>
+            <p class="text-[11px] font-semibold text-[#6b442a] mt-0.5 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px]">schedule</span>
+              <span>Mon–Sat: 4:00 PM – 9:00 PM (Sun Closed)</span>
+            </p>
           </div>
         </div>
         <span id="portalCheckMultan" class="material-symbols-outlined text-slate-300 text-2xl flex-shrink-0">radio_button_unchecked</span>
@@ -327,10 +335,10 @@
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
       </span>
-      <span class="text-xs sm:text-sm font-semibold text-slate-700 tracking-tight flex items-center gap-1.5">
+      <span class="text-xs sm:text-sm font-semibold text-slate-700 tracking-tight flex items-center gap-1.5 flex-wrap">
         <strong id="heroBadgeMain" class="text-primary font-bold">Kot Addu's Premier Multi-Specialty Dental Center</strong>
         <span class="text-slate-400 hidden sm:inline">•</span>
-        <span id="heroBadgeSub" class="text-emerald-700 font-medium hidden sm:inline">Emergency Care Available</span>
+        <span id="heroBadgeSub" class="text-emerald-700 font-semibold">4:00 PM – 9:00 PM (Thu Closed • Sun 10 AM–3 PM)</span>
       </span>
     </div>
 
@@ -385,8 +393,8 @@
               <span class="material-symbols-outlined text-2xl">schedule</span>
             </div>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-slate-900">Precision Care</span>
-              <span id="heroStatCitySub" class="text-xs text-slate-500 font-medium">Kot Addu Branch</span>
+              <span id="heroStatTimingTitle" class="text-sm font-bold text-slate-900">04:00 PM – 09:00 PM</span>
+              <span id="heroStatCitySub" class="text-xs text-slate-500 font-medium">Thu Closed • Sun 10–3 PM</span>
             </div>
           </div>
         </div>
@@ -1444,13 +1452,14 @@ const CLINIC_DATA = {
     city: 'Kot Addu',
     subtitle: 'Multi-Specialist Dental Care',
     badgeMain: "Kot Addu's Premier Multi-Specialty Dental Center",
-    badgeSub: 'Emergency Care Available',
+    badgeSub: '4:00 PM – 9:00 PM (Thu Closed • Sun 10 AM–3 PM)',
     heroBg: 'assets/clinic-hero-bg.jpg',
     heroBgPos: 'object-[center_82%]',
     heroDescription: 'Dental Hub brings together distinguished specialist doctors under one roof in Kot Addu for complete restorative dental, orthodontic, and maxillofacial surgical excellence.',
     heroStatDoctors: '3 Specialists',
     heroStatDoctorsSub: 'FCPS & MCPS Fellows',
-    heroStatCitySub: 'Kot Addu Branch',
+    heroStatTimingTitle: '04:00 PM – 09:00 PM',
+    heroStatCitySub: 'Thu Closed • Sun 10–3 PM',
     heroRightImg: 'assets/surgical-team-live.jpg',
     heroCardTitle: 'Advanced Surgical Unit',
     heroCardSub: 'Class-B Hospital Operatory in Kot Addu',
@@ -1524,14 +1533,15 @@ const CLINIC_DATA = {
     plainName: 'dE VISAGE (Multan)',
     city: 'Multan',
     subtitle: 'Dentistry • Maxillofacial • Braces',
-    badgeMain: 'dE VISAGE Multan • Dentistry, Maxillofacial & Braces',
-    badgeSub: 'Metro Plaza, CHM Chowk',
+    badgeMain: 'dE VISAGE Multan • Metro Plaza, CHM Chowk',
+    badgeSub: 'Mon–Sat: 4:00 PM – 9:00 PM (Sun Closed)',
     heroBg: 'assets/de-visage-clinic.jpg',
     heroBgPos: 'object-center',
     heroDescription: 'dE VISAGE brings expert Dentistry, Oral & Maxillofacial Surgery, and Orthodontics (Braces) to the heart of Multan at Shop 30, Metro Plaza, CHM Chowk, Opposite Chughtai Lab.',
     heroStatDoctors: '2 Specialists',
     heroStatDoctorsSub: 'Maxillofacial & Senior Dental',
-    heroStatCitySub: 'Multan Branch',
+    heroStatTimingTitle: '04:00 PM – 09:00 PM',
+    heroStatCitySub: 'Mon–Sat • Sunday Closed',
     heroRightImg: 'assets/de-visage-exterior.jpg',
     heroCardTitle: 'dE VISAGE Multan',
     heroCardSub: 'Shop 30, Metro Plaza, CHM Chowk, Multan',
@@ -1670,6 +1680,7 @@ function switchClinic(clinicId, fromForm) {
   document.getElementById('heroDescription').textContent = data.heroDescription;
   document.getElementById('heroStatDoctors').textContent = data.heroStatDoctors;
   document.getElementById('heroStatDoctorsSub').textContent = data.heroStatDoctorsSub;
+  document.getElementById('heroStatTimingTitle').textContent = data.heroStatTimingTitle;
   document.getElementById('heroStatCitySub').textContent = data.heroStatCitySub;
   document.getElementById('heroRightImg').src = data.heroRightImg;
   document.getElementById('heroCardTitle').textContent = data.heroCardTitle;
