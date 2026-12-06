@@ -1288,27 +1288,12 @@
             </div>
           </div>
 
-          <!-- Doctor Selection (Populated dynamically per clinic) -->
+          <!-- Service Selection (Step 1: Determines Specialist Role) -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Specialist Doctor</label>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">person_pin</span>
-              <select id="doctorSelect" class="w-full h-12 pl-11 pr-10 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
-                <option value="any">Any Available Senior Specialist</option>
-                <option value="javaid">Dr. Muhammad Javaid Iqbal (Senior Dental Surgeon)</option>
-                <option value="ahsan">Dr. Ahsan Khalid (Consultant Orthodontist • Fixed Braces)</option>
-                <option value="samar">Dr. Samar Nazir (Oral & Maxillofacial Surgeon)</option>
-              </select>
-              <span class="material-symbols-outlined absolute right-3.5 top-3 text-slate-400 pointer-events-none">expand_more</span>
-            </div>
-          </div>
-
-          <!-- Service Selection -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Treatment / Service</label>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Treatment / Service *</label>
             <div class="relative">
               <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">medical_services</span>
-              <select id="serviceSelect" class="w-full h-12 pl-11 pr-10 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
+              <select id="serviceSelect" onchange="syncDoctorForService(this.value)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
                 <option value="general">Comprehensive Consultation & Digital Checkup</option>
                 <option value="rct">Root Canal Treatment (Single-Visit Rotary)</option>
                 <option value="crown">Zirconia Crown & Bridge</option>
@@ -1319,6 +1304,19 @@
               </select>
               <span class="material-symbols-outlined absolute right-3.5 top-3 text-slate-400 pointer-events-none">expand_more</span>
             </div>
+          </div>
+
+          <!-- Assigned Specialist (Role-Based, Auto-Selected — No Arbitrary Patient Choice) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Assigned Specialist (By Clinical Role)</label>
+            <div class="w-full min-h-12 px-4 py-3 rounded-xl bg-sky-50/70 border border-sky-200/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-primary text-lg flex-shrink-0">person_pin</span>
+                <span id="assignedDoctorLabel" class="text-sm font-bold text-slate-900 truncate">Dr. Muhammad Javaid Iqbal (Senior Dental Surgeon)</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-primary border border-sky-200 text-[10px] font-bold uppercase flex-shrink-0">Role Assigned</span>
+            </div>
+            <input type="hidden" id="assignedDoctorId" value="javaid"/>
           </div>
 
           <!-- Symptoms / Notes -->
@@ -1588,7 +1586,6 @@ const CLINIC_DATA = {
       { label: '+92 344 0486119', href: 'tel:+923440486119' }
     ],
     doctorsOptions: [
-      { value: 'any', text: 'Any Available Senior Specialist' },
       { value: 'javaid', text: 'Dr. Muhammad Javaid Iqbal (Senior Dental Surgeon)' },
       { value: 'ahsan', text: 'Dr. Ahsan Khalid (Consultant Orthodontist • Fixed Braces)' },
       { value: 'samar', text: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon)' }
@@ -1671,7 +1668,6 @@ const CLINIC_DATA = {
       { label: '+92 321 2562256', href: 'tel:+923212562256' }
     ],
     doctorsOptions: [
-      { value: 'any', text: 'Any Available Specialist (dE VISAGE Multan)' },
       { value: 'samar', text: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon)' },
       { value: 'romana', text: 'Dr. Romana (FCPS Operative Dentistry)' },
       { value: 'ahsan', text: 'Dr. Ahsan Khalid (Orthodontist • Fixed Braces)' },
@@ -1819,16 +1815,8 @@ function switchClinic(clinicId, fromForm) {
     clinicSelect.value = clinicId;
   }
 
-  const docSelect = document.getElementById('doctorSelect');
-  if (docSelect) {
-    docSelect.innerHTML = '';
-    data.doctorsOptions.forEach(opt => {
-      const el = document.createElement('option');
-      el.value = opt.value;
-      el.textContent = opt.text;
-      docSelect.appendChild(el);
-    });
-  }
+  const servSelect = document.getElementById('serviceSelect');
+  syncDoctorForService(servSelect ? servSelect.value : 'general');
 
   document.getElementById('contactCityTag').textContent = data.contactCityTag;
   document.getElementById('contactCityTag').className = isMultan
@@ -1875,38 +1863,49 @@ function scrollToAppointment() {
   }
 }
 
-// Pre-select doctor and scroll
+// Assign specialist strictly by treatment role (no arbitrary patient choice)
+function setAssignedDoctorById(docId) {
+  const options = CLINIC_DATA[activeClinicId]?.doctorsOptions || [];
+  const match = options.find(opt => opt.value === docId) || options[0];
+  if (!match) return;
+  const hiddenInput = document.getElementById('assignedDoctorId');
+  const labelEl = document.getElementById('assignedDoctorLabel');
+  if (hiddenInput) hiddenInput.value = match.value;
+  if (labelEl) labelEl.textContent = match.text;
+}
+
+function syncDoctorForService(serviceId) {
+  let docId = 'javaid';
+  if (activeClinicId === 'multan') {
+    if (serviceId === 'surgery') docId = 'samar';
+    else if (serviceId === 'braces') docId = 'ahsan';
+    else if (serviceId === 'rct' || serviceId === 'crown' || serviceId === 'veneers' || serviceId === 'whitening') docId = 'romana';
+    else docId = 'malghani';
+  } else {
+    if (serviceId === 'braces') docId = 'ahsan';
+    else if (serviceId === 'surgery') docId = 'samar';
+    else docId = 'javaid';
+  }
+  setAssignedDoctorById(docId);
+}
+
+// Pre-select doctor (via their dedicated role card button) and scroll
 function selectDoctor(docId, serviceId) {
-  const docSelect = document.getElementById('doctorSelect');
-  if (docSelect) {
-    docSelect.value = docId;
+  const servSelect = document.getElementById('serviceSelect');
+  if (servSelect) {
+    servSelect.value = serviceId || 'general';
   }
-  if (serviceId) {
-    const servSelect = document.getElementById('serviceSelect');
-    if (servSelect) servSelect.value = serviceId;
-  }
+  setAssignedDoctorById(docId);
   scrollToAppointment();
 }
 
-// Pre-select service and scroll
+// Pre-select service and auto-assign specialist by role
 function selectService(serviceId) {
   const servSelect = document.getElementById('serviceSelect');
   if (servSelect) {
     servSelect.value = serviceId;
   }
-  const docSelect = document.getElementById('doctorSelect');
-  if (docSelect) {
-    if (activeClinicId === 'multan') {
-      if (serviceId === 'surgery') docSelect.value = 'samar';
-      else if (serviceId === 'braces') docSelect.value = 'ahsan';
-      else if (serviceId === 'rct' || serviceId === 'crown' || serviceId === 'veneers' || serviceId === 'whitening') docSelect.value = 'romana';
-      else docSelect.value = 'malghani';
-    } else {
-      if (serviceId === 'braces') docSelect.value = 'ahsan';
-      else if (serviceId === 'surgery') docSelect.value = 'samar';
-      else docSelect.value = 'javaid';
-    }
-  }
+  syncDoctorForService(serviceId);
   scrollToAppointment();
 }
 
@@ -1916,8 +1915,8 @@ function handleAppointmentSubmit(event) {
   const clinicName = CLINIC_DATA[activeClinicId].plainName;
   const name = document.getElementById('patientName').value.trim();
   const phone = document.getElementById('patientPhone').value.trim();
-  const docSelect = document.getElementById('doctorSelect');
-  const docText = docSelect.options[docSelect.selectedIndex].text;
+  const docLabelEl = document.getElementById('assignedDoctorLabel');
+  const docText = docLabelEl ? docLabelEl.textContent.trim() : '';
   const servSelect = document.getElementById('serviceSelect');
   const servText = servSelect.options[servSelect.selectedIndex].text;
   const notes = document.getElementById('patientNotes').value.trim();
@@ -1970,6 +1969,7 @@ function resetBookingForm() {
   const form = document.getElementById('dentalHubForm');
   form.reset();
   document.getElementById('clinicSelect').value = activeClinicId;
+  syncDoctorForService('general');
   form.classList.remove('hidden');
   document.getElementById('bookingSuccessCard').classList.add('hidden');
   scrollToAppointment();
@@ -1981,6 +1981,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const hash = window.location.hash.toLowerCase();
   if (params.get('clinic') === 'multan' || hash === '#multan' || hash === '#de-visage') {
     switchClinic('multan');
+  } else {
+    syncDoctorForService('general');
   }
 });
 </script>
