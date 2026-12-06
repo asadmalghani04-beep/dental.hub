@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Dental Hub Kot Addu | Multi-Specialist Dental Clinic</title>
-  <link rel="icon" type="image/png" href="assets/dental-hub-logo.png"/>
+  <title id="pageTitle">Dental Hub Kot Addu | Multi-Specialist Dental Clinic</title>
+  <link id="pageFavicon" rel="icon" type="image/png" href="assets/dental-hub-logo.png"/>
   <meta content="web_standard" name="shell-type"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -23,6 +23,8 @@
             "tertiary": "#00687a",
             "tertiary-container": "#00aac6",
             "brand-dark": "#0c1b2a",
+            "visage-brown": "#6b442a",
+            "visage-gold": "#d9822b"
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
@@ -79,7 +81,7 @@
 
     /* Aesthetic Glassmorphism Cards */
     .glass-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -87,7 +89,7 @@
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .glass-card-hover:hover {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       transform: translateY(-4px);
       border-color: rgba(14, 165, 233, 0.35);
       box-shadow: 0 20px 40px -10px rgba(0, 101, 145, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.04);
@@ -108,94 +110,79 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .text-gradient-visage {
+      background: linear-gradient(135deg, #6b442a 0%, #c87424 55%, #8b5a2b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   </style>
 </head>
 <body class="relative w-full max-w-full overflow-x-hidden">
 
-<!-- Ambient Background Glowing Lights (Safely Contained in Fixed Overflow-Hidden Layer to Prevent Horizontal Scroll) -->
+<!-- Ambient Background Glowing Lights (Safely Contained to Prevent Horizontal Overflow) -->
 <div class="fixed inset-0 w-full h-full pointer-events-none overflow-hidden -z-10" aria-hidden="true">
   <div class="glow-orb top-0 left-1/4 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] bg-sky-200/40"></div>
   <div class="glow-orb top-80 right-0 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] bg-teal-200/35"></div>
   <div class="glow-orb top-2/3 left-0 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-sky-100/50"></div>
 </div>
 
-<!-- ================= AESTHETIC TOP NAVIGATION (NO CLUNKY BARS) ================= -->
-<header class="fixed top-0 left-0 right-0 w-full z-50 bg-white/85 backdrop-blur-xl border-b border-white/60 shadow-[0_4px_25px_-5px_rgba(0,101,145,0.06)] transition-all">
-  <div class="max-w-[1340px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
+<!-- ================= AESTHETIC TOP NAVIGATION WITH PORTAL SWITCHER ================= -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_4px_25px_-5px_rgba(0,101,145,0.06)] transition-all">
+  <div class="max-w-[1340px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
     
-    <!-- Clinic Brand & Logo -->
-    <a href="#" class="flex items-center gap-2 sm:gap-3.5 group min-w-0">
+    <!-- Active Clinic Brand & Logo -->
+    <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0">
       <div class="relative flex-shrink-0">
-        <img src="assets/dental-hub-logo.png" alt="Dental Hub Kot Addu Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-contain bg-white p-0.5 sm:p-1 ring-2 ring-sky-200/80 shadow-md group-hover:scale-105 group-hover:ring-sky-400 transition-all duration-300" />
+        <img id="navLogo" src="assets/dental-hub-logo.png" alt="Clinic Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-contain bg-white p-0.5 sm:p-1 ring-2 ring-sky-200/80 shadow-md group-hover:scale-105 transition-all duration-300" />
         <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-emerald-500 border-2 border-white ring-1 ring-emerald-300"></span>
       </div>
       <div class="flex flex-col min-w-0">
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-primary transition-colors truncate">
+          <span id="navBrandName" class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 truncate">
             Dental<span class="text-primary-container">Hub</span>
           </span>
-          <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold tracking-wide uppercase">Kot Addu</span>
+          <span id="navCityBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold tracking-wide uppercase">Kot Addu</span>
         </div>
-        <span class="text-[10px] sm:text-[11px] font-medium text-slate-500 tracking-wide truncate">Multi-Specialist Dental Care</span>
+        <span id="navSubtitle" class="text-[10px] sm:text-[11px] font-medium text-slate-500 tracking-wide truncate">Multi-Specialist Dental Care</span>
       </div>
     </a>
 
-    <!-- Clean Typography Desktop Menu (Seamless, no ugly grey box) -->
-    <nav class="hidden lg:flex items-center gap-8">
-      <a href="#" class="relative py-1 text-sm font-bold text-primary transition-colors group">
-        <span>Home</span>
-        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-full"></span>
-      </a>
-      <a href="#about" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors group">
-        <span>About</span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
-      </a>
-      <a href="#doctors" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors group">
-        <span>Specialists</span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
-      </a>
-      <a href="#services" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors group">
-        <span>Treatments</span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
-      </a>
-      <a href="#results" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors group">
-        <span>Smile Results</span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
-      </a>
-      <a href="#contact" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors group">
-        <span>Contact</span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
-      </a>
+    <!-- Clean Typography Desktop Menu -->
+    <nav class="hidden lg:flex items-center gap-6">
+      <a href="#" class="relative py-1 text-sm font-bold text-primary transition-colors">Home</a>
+      <a href="#about" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors">About</a>
+      <a href="#doctors" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Specialists</a>
+      <a href="#services" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Treatments</a>
+      <a href="#results" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Results</a>
+      <a href="#contact" class="relative py-1 text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Contact</a>
     </nav>
 
-    <!-- Right Actions -->
-    <div class="flex items-center gap-1.5 sm:gap-3.5 flex-shrink-0">
+    <!-- Right Actions: Header Portal Toggle + Phone + Book + Mobile Menu -->
+    <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+      <!-- Quick Header Portal Switcher (Desktop/Tablet) -->
+      <div class="hidden md:flex items-center p-1 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-inner">
+        <button type="button" onclick="switchClinic('kot-addu')" id="navBtnKotAddu" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer bg-white text-primary shadow-sm">
+          Kot Addu
+        </button>
+        <button type="button" onclick="switchClinic('multan')" id="navBtnMultan" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+          Multan (dE VISAGE)
+        </button>
+      </div>
+
       <!-- Direct Contact Phone -->
-      <a href="tel:+923440486119" class="hidden xl:flex items-center gap-2 text-slate-700 hover:text-primary transition-colors px-3 py-1.5 rounded-lg hover:bg-sky-50">
+      <a id="navPhoneLink" href="tel:+923440486119" class="hidden xl:flex items-center gap-1.5 text-slate-700 hover:text-primary transition-colors px-2.5 py-1.5 rounded-lg hover:bg-sky-50">
         <span class="material-symbols-outlined text-secondary text-lg">call</span>
         <span class="text-xs font-bold tracking-tight">+92 344 0486119</span>
       </a>
 
-      <!-- Live Sterile OT Surgical Avatar Badge (Integrated seamlessly) -->
-      <a href="#doctors" title="Live Sterile Surgical Operation Theatre at Dental Hub" class="relative group flex items-center gap-2 p-1 pr-1.5 sm:pr-3 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 hover:border-emerald-300 shadow-sm transition-all">
-        <div class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden ring-2 ring-emerald-500/70 flex-shrink-0">
-          <img src="assets/surgical-team-live.jpg" alt="Active Surgical Team in OT" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-          <span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-1 ring-white"></span>
-        </div>
-        <div class="hidden sm:flex flex-col text-left leading-none">
-          <span class="text-[11px] font-bold text-slate-800">Sterile OT</span>
-          <span class="text-[9px] text-emerald-600 font-semibold">Active Unit</span>
-        </div>
-      </a>
-
       <!-- Book Appointment Glowing CTA -->
-      <a href="#appointment" onclick="scrollToAppointment()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 hover:shadow-lg hover:shadow-sky-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+      <a href="#appointment" onclick="scrollToAppointment()" id="navBookBtn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 hover:shadow-lg transition-all cursor-pointer">
         <span class="material-symbols-outlined text-base">calendar_month</span>
         <span>Book<span class="hidden sm:inline"> Appointment</span></span>
       </a>
 
       <!-- Mobile Menu Button -->
-      <button type="button" onclick="document.getElementById('mobile-drawer').classList.toggle('translate-x-full')" aria-label="Toggle Menu" class="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+      <button type="button" onclick="openMobileMenu()" aria-label="Open Menu" class="lg:hidden p-1.5 sm:p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">
         <span class="material-symbols-outlined text-2xl">menu</span>
       </button>
     </div>
@@ -203,52 +190,69 @@
   </div>
 </header>
 
+<!-- Mobile Navigation Drawer Backdrop -->
+<div id="mobile-drawer-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[60] hidden transition-opacity duration-300"></div>
+
 <!-- Mobile Navigation Drawer -->
-<div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white/95 backdrop-blur-2xl shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-6 lg:hidden" id="mobile-drawer">
-  <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+<div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-6 lg:hidden overflow-y-auto" id="mobile-drawer">
+  <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
     <div class="flex items-center gap-3">
-      <img src="assets/dental-hub-logo.png" alt="Dental Hub Kot Addu Logo" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 ring-2 ring-sky-200" />
+      <img id="drawerLogo" src="assets/dental-hub-logo.png" alt="Clinic Logo" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 ring-2 ring-sky-200" />
       <div>
-        <h3 class="text-base font-bold text-slate-900">Dental Hub</h3>
-        <p class="text-[11px] font-semibold text-secondary uppercase">Kot Addu Clinic</p>
+        <h3 id="drawerTitle" class="text-base font-bold text-slate-900">Dental Hub</h3>
+        <p id="drawerCity" class="text-[11px] font-semibold text-secondary uppercase">Kot Addu Clinic</p>
       </div>
     </div>
-    <button type="button" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+    <button type="button" onclick="closeMobileMenu()" aria-label="Close Menu" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
       <span class="material-symbols-outlined text-2xl">close</span>
     </button>
   </div>
-  <nav class="flex flex-col gap-2 flex-1">
-    <a href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-white bg-primary-container shadow-sm">
+
+  <!-- Switch Clinic Portal inside Mobile Drawer -->
+  <div class="mb-5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select Clinic Portal</p>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="switchClinic('kot-addu'); closeMobileMenu();" id="drawerBtnKotAddu" class="px-3 py-2 rounded-xl text-xs font-bold bg-primary text-white shadow-sm cursor-pointer">
+        Dental Hub<br/><span class="text-[10px] font-normal opacity-90">Kot Addu</span>
+      </button>
+      <button type="button" onclick="switchClinic('multan'); closeMobileMenu();" id="drawerBtnMultan" class="px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">
+        dE VISAGE<br/><span class="text-[10px] font-normal text-slate-500">Multan</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="flex flex-col gap-1.5 flex-1">
+    <a href="#" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-white bg-primary-container shadow-sm">
       <span class="material-symbols-outlined text-lg">home</span>
       <span>Home</span>
     </a>
-    <a href="#about" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+    <a href="#about" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
       <span class="material-symbols-outlined text-lg text-slate-400">info</span>
       <span>About Clinic</span>
     </a>
-    <a href="#doctors" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+    <a href="#doctors" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
       <span class="material-symbols-outlined text-lg text-slate-400">group</span>
       <span>Specialist Doctors</span>
     </a>
-    <a href="#services" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+    <a href="#services" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
       <span class="material-symbols-outlined text-lg text-slate-400">medical_services</span>
       <span>Treatments & Services</span>
     </a>
-    <a href="#results" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+    <a href="#results" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
       <span class="material-symbols-outlined text-lg text-slate-400">verified</span>
       <span>Smile Results</span>
     </a>
-    <a href="#contact" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+    <a href="#contact" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition-colors">
       <span class="material-symbols-outlined text-lg text-slate-400">pin_drop</span>
       <span>Contact & Location</span>
     </a>
   </nav>
-  <div class="pt-6 border-t border-slate-100 flex flex-col gap-3">
+  <div class="pt-5 border-t border-slate-100 flex flex-col gap-3">
     <a href="tel:+923440486119" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 text-slate-800 font-semibold text-sm">
       <span class="material-symbols-outlined text-secondary text-base">call</span>
       <span>+92 344 0486119</span>
     </a>
-    <a href="#appointment" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full'); scrollToAppointment();" class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-md">
+    <a href="#appointment" onclick="closeMobileMenu(); scrollToAppointment();" class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-md">
       <span class="material-symbols-outlined text-base">calendar_month</span>
       <span>Book Appointment</span>
     </a>
@@ -257,29 +261,76 @@
 
 <main class="w-full pt-16 sm:pt-20 relative z-10 overflow-x-hidden">
 
-<!-- ================= HERO SECTION (FIRST LOOK WITH CLINIC RECEPTION BACKGROUND) ================= -->
+<!-- ================= DUAL CLINIC PORTAL SELECTOR BANNER ================= -->
+<section class="w-full bg-white/80 backdrop-blur-md border-b border-slate-200/70 py-4 sm:py-5 relative z-20" id="portal-selector">
+  <div class="max-w-[1340px] mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-lg">domain</span>
+        <span class="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider">Select Clinic Portal to View Details & Book</span>
+      </div>
+      <span id="portalActiveStatus" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full w-fit">
+        Active: Dental Hub (Kot Addu)
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+      <!-- Portal 1 Card: Dental Hub Kot Addu -->
+      <button type="button" onclick="switchClinic('kot-addu')" id="portalCardKotAddu" class="text-left p-3.5 sm:p-4 rounded-2xl border-2 border-primary bg-sky-50/70 shadow-md transition-all flex items-center justify-between gap-3 cursor-pointer group">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="assets/dental-hub-logo.png" alt="Dental Hub Kot Addu" class="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-sky-200 shadow-sm flex-shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Dental Hub</h2>
+              <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase">Kot Addu</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium truncate">3 Specialists • Main Commercial Area, Kot Addu</p>
+          </div>
+        </div>
+        <span id="portalCheckKotAddu" class="material-symbols-outlined text-primary text-2xl flex-shrink-0">check_circle</span>
+      </button>
+
+      <!-- Portal 2 Card: dE VISAGE Multan -->
+      <button type="button" onclick="switchClinic('multan')" id="portalCardMultan" class="text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white/90 hover:border-amber-400 hover:bg-amber-50/30 shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="assets/de-visage-logo.jpg" alt="dE VISAGE Multan" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 border border-amber-200 shadow-sm flex-shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">dE VISAGE</h2>
+              <span class="px-2 py-0.5 rounded-full bg-[#6b442a] text-white text-[10px] font-bold uppercase">Multan</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium truncate">2 Specialists • Shop 30, Metro Plaza, CHM Chowk</p>
+          </div>
+        </div>
+        <span id="portalCheckMultan" class="material-symbols-outlined text-slate-300 text-2xl flex-shrink-0">radio_button_unchecked</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HERO SECTION (DYNAMIC PER CLINIC PORTAL) ================= -->
 <section class="relative w-full pt-8 pb-16 sm:pt-10 sm:pb-20 md:pt-14 md:pb-28 overflow-hidden">
   
-  <!-- Real Clinic Waiting Lounge & Reception Background (Focused on Sofa & Seating, Top Wall Minimized) -->
+  <!-- Dynamic Clinic Reception / Operatory Background (Focused on Sofa / Dental Suite) -->
   <div class="absolute top-0 left-0 right-0 h-[560px] sm:h-[540px] lg:h-[510px] overflow-hidden -z-10 pointer-events-none">
-    <img src="assets/clinic-hero-bg.jpg" alt="Dental Hub Kot Addu Patient Lounge & Reception" class="w-full h-full object-cover object-[center_82%] brightness-[1.03] contrast-[1.05]" />
-    <!-- Crisp gradient overlay (keeps sofa visible while making mobile & desktop text super readable) -->
-    <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-white/40 lg:bg-gradient-to-r lg:from-white/92 lg:via-white/75 lg:to-white/15"></div>
-    <!-- Smooth bottom transition right at the action buttons -->
+    <img id="heroBgImage" src="assets/clinic-hero-bg.jpg" alt="Clinic Interior Background" class="w-full h-full object-cover object-[center_82%] brightness-[1.03] contrast-[1.05] transition-all duration-500" />
+    <!-- Crisp gradient overlay for sharp readability on both mobile and desktop -->
+    <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-white/45 lg:bg-gradient-to-r lg:from-white/92 lg:via-white/75 lg:to-white/15"></div>
     <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#f8fafc] via-[#f8fafc]/80 to-transparent"></div>
   </div>
+
   <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     
-    <!-- Luminous Announcement Badge (Aesthetic, replaces ugly grey pill bar) -->
-    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-sky-200/80 shadow-[0_2px_15px_rgba(14,165,233,0.12)] mb-8 hover:border-sky-300 transition-all">
+    <!-- Dynamic Announcement Badge -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-sky-200/80 shadow-[0_2px_15px_rgba(14,165,233,0.12)] mb-8 hover:border-sky-300 transition-all">
       <span class="relative flex h-2.5 w-2.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
       </span>
       <span class="text-xs sm:text-sm font-semibold text-slate-700 tracking-tight flex items-center gap-1.5">
-        <strong class="text-primary font-bold">Kot Addu's Premier Multi-Specialty Dental Center</strong>
+        <strong id="heroBadgeMain" class="text-primary font-bold">Kot Addu's Premier Multi-Specialty Dental Center</strong>
         <span class="text-slate-400 hidden sm:inline">•</span>
-        <span class="text-emerald-700 font-medium hidden sm:inline">Emergency Care Available</span>
+        <span id="heroBadgeSub" class="text-emerald-700 font-medium hidden sm:inline">Emergency Care Available</span>
       </span>
     </div>
 
@@ -289,35 +340,35 @@
       <div class="lg:col-span-7 flex flex-col items-start">
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
           Your Smile Deserves <br class="hidden sm:inline"/>
-          <span class="text-gradient">
+          <span id="heroTitleAccent" class="text-gradient">
             Expert Clinical Care
           </span>
         </h1>
-        <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-8">
+        <p id="heroDescription" class="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed max-w-2xl mb-8">
           Dental Hub brings together distinguished specialist doctors under one roof in Kot Addu for complete restorative dental, orthodontic, and maxillofacial surgical excellence.
         </p>
 
         <!-- Aesthetic Action Buttons -->
         <div class="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
-          <a onclick="scrollToAppointment()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/40 hover:-translate-y-0.5 transition-all cursor-pointer">
+          <a onclick="scrollToAppointment()" id="heroBookBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer">
             <span class="material-symbols-outlined text-xl">calendar_month</span>
             <span>Book Appointment</span>
           </a>
-          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/90 backdrop-blur-md text-slate-800 font-bold text-base border border-slate-200/90 shadow-sm hover:bg-white hover:border-sky-300 hover:text-primary transition-all" href="#doctors">
+          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/95 backdrop-blur-md text-slate-800 font-bold text-base border border-slate-200/90 shadow-sm hover:bg-white hover:border-sky-300 hover:text-primary transition-all" href="#doctors">
             <span class="material-symbols-outlined text-primary text-xl">clinical_notes</span>
             <span>Meet Our Specialists</span>
           </a>
         </div>
 
-        <!-- Micro Credentials Row (Frosted Glass Aesthetic) -->
+        <!-- Micro Credentials Row -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-2xl">
           <div class="glass-card p-3.5 rounded-2xl flex items-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center flex-shrink-0">
               <span class="material-symbols-outlined text-2xl">verified</span>
             </div>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-slate-900">3 Specialists</span>
-              <span class="text-xs text-slate-500 font-medium">FCPS & MCPS Fellows</span>
+              <span id="heroStatDoctors" class="text-sm font-bold text-slate-900">3 Specialists</span>
+              <span id="heroStatDoctorsSub" class="text-xs text-slate-500 font-medium">FCPS & MCPS Fellows</span>
             </div>
           </div>
           <div class="glass-card p-3.5 rounded-2xl flex items-center gap-3">
@@ -334,44 +385,39 @@
               <span class="material-symbols-outlined text-2xl">schedule</span>
             </div>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-slate-900">Zero Wait Time</span>
-              <span class="text-xs text-slate-500 font-medium">Precision Scheduling</span>
+              <span class="text-sm font-bold text-slate-900">Precision Care</span>
+              <span id="heroStatCitySub" class="text-xs text-slate-500 font-medium">Kot Addu Branch</span>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Hero Visual Right + Aesthetic Glass Badges -->
+      <!-- Hero Visual Right -->
       <div class="lg:col-span-5 relative">
         <div class="relative mx-auto max-w-[490px]">
-          
-          <!-- Luminous glow halo behind main card -->
           <div class="absolute -inset-4 bg-gradient-to-r from-sky-400/20 via-teal-400/20 to-sky-300/20 rounded-3xl blur-2xl -z-10"></div>
           
-          <!-- Main Hero Visual Card -->
           <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-white border-2 border-white/80 group">
-            <img class="w-full h-[470px] object-cover object-top group-hover:scale-102 transition-transform duration-700" alt="Specialist surgical team performing dental & maxillofacial surgery at Dental Hub Kot Addu" src="assets/surgical-team-live.jpg"/>
+            <img id="heroRightImg" class="w-full h-[460px] object-cover object-top transition-transform duration-700" alt="Clinic Operatory & Specialist Team" src="assets/surgical-team-live.jpg"/>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
             
-            <!-- Bottom Overlay Glass Card -->
-            <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/90 backdrop-blur-xl border border-white/90 shadow-lg">
+            <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/92 backdrop-blur-xl border border-white/90 shadow-lg">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white flex items-center justify-center shadow-md">
                     <span class="material-symbols-outlined text-xl">medical_services</span>
                   </div>
                   <div>
-                    <p class="text-sm font-bold text-slate-900">Advanced Surgical Unit</p>
-                    <p class="text-xs text-slate-500 font-medium">Class-B Hospital Operatory in Kot Addu</p>
+                    <p id="heroCardTitle" class="text-sm font-bold text-slate-900">Advanced Surgical Unit</p>
+                    <p id="heroCardSub" class="text-xs text-slate-500 font-medium">Class-B Hospital Operatory in Kot Addu</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Active OT</span>
+                <span id="heroCardTag" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Active OT</span>
               </div>
             </div>
           </div>
 
-          <!-- Top-Left Floating Stat Badge -->
           <div class="absolute -top-5 -left-5 hidden sm:flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 backdrop-blur-xl border border-white shadow-xl z-20">
             <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
               <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -382,18 +428,16 @@
             </div>
           </div>
 
-          <!-- Mid-Right Floating Specialist Chip -->
           <div class="absolute top-1/2 -right-6 hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-xl border border-white shadow-xl z-20">
             <span class="material-symbols-outlined text-emerald-600 text-lg">check_circle</span>
             <span class="text-xs font-bold text-slate-800">Hospital Affiliated Surgeons</span>
           </div>
-
         </div>
       </div>
 
     </div>
 
-    <!-- Trust Feature Cards Strip (Glassmorphism & Crisp Gradients) -->
+    <!-- Trust Strip -->
     <div class="mt-16 rounded-3xl glass-card p-6 md:p-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="flex items-start gap-4">
@@ -401,8 +445,8 @@
             <span class="material-symbols-outlined text-2xl">medical_services</span>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900 mb-1">3 Specialist Doctors</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Senior Dental Surgeon, Consultant Orthodontist & Oral Maxillofacial Surgeon practicing collaboratively.</p>
+            <h3 id="trustDocHeading" class="text-base font-bold text-slate-900 mb-1">3 Specialist Doctors</h3>
+            <p id="trustDocDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Senior Dental Surgeon, Consultant Orthodontist & Oral Maxillofacial Surgeon practicing collaboratively.</p>
           </div>
         </div>
         <div class="flex items-start gap-4">
@@ -411,7 +455,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-slate-900 mb-1">Advanced Treatments</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Digital intraoral imaging, painless rotary root canals, and invisible German aligner technologies.</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Dentistry, maxillofacial surgery, fixed braces, painless rotary root canals, and aesthetic smile design.</p>
           </div>
         </div>
         <div class="flex items-start gap-4">
@@ -420,7 +464,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-slate-900 mb-1">Comfortable & Hygienic</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Class-B autoclave sterilized instrumentation, private clinical suites, and hospitality-grade patient comfort.</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Class-B autoclave sterilized instrumentation, modern dental chairs, and hospitality-grade patient comfort.</p>
           </div>
         </div>
       </div>
@@ -438,7 +482,7 @@
       <div class="lg:col-span-5 grid grid-cols-2 gap-4">
         <div class="space-y-4">
           <div class="rounded-2xl overflow-hidden shadow-md group relative">
-            <img class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Clinical dental treatment procedure in progress at Dental Hub Kot Addu" src="assets/dental-treatment-procedure.jpg"/>
+            <img class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Clinical dental treatment procedure" src="assets/dental-treatment-procedure.jpg"/>
             <div class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium">Sterile Operatory</div>
           </div>
           <div class="p-6 rounded-2xl glass-card flex flex-col justify-center">
@@ -453,28 +497,27 @@
             <span class="text-xs text-white/90">Individual sealed vacuum pouch per patient.</span>
           </div>
           <div class="rounded-2xl overflow-hidden shadow-md group relative">
-            <img class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Comfortable patient waiting lounge at Dental Hub Kot Addu" src="assets/clinic-waiting-lounge.jpg"/>
-            <div class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium">Patient Lounge</div>
+            <img id="aboutSecondImg" class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Clinic Interior" src="assets/clinic-waiting-lounge.jpg"/>
+            <div id="aboutSecondImgLabel" class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium">Patient Lounge</div>
           </div>
         </div>
       </div>
 
       <!-- Copy Right -->
       <div class="lg:col-span-7 flex flex-col items-start lg:pl-4">
-        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider mb-4">
+        <span id="aboutEyebrow" class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider mb-4">
           About Dental Hub Kot Addu
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
           Advanced Dental Science Meets Compassionate Care
         </h2>
-        <p class="text-base sm:text-lg text-slate-600 mb-5 leading-relaxed">
+        <p id="aboutPara1" class="text-base sm:text-lg text-slate-600 mb-5 leading-relaxed">
           Dental Hub is Kot Addu’s leading integrated multi-specialist center designed to dismantle traditional dental phobia. By bringing recognized university professors, FCPS orthodontic specialists, and senior maxillofacial surgeons into a single synchronized facility, we eliminate fragmented treatments and referral delays.
         </p>
         <p class="text-sm sm:text-base text-slate-600 mb-8 leading-relaxed">
-          Whether you are visiting for routine preventive diagnostics, porcelain veneer smile transformations, wireless aligners, or complex maxillofacial bone trauma repair, our clinic implements standardized sterile workflows verified by biological spore indicators.
+          Whether you are visiting for routine preventive diagnostics, porcelain veneer smile transformations, fixed braces, or complex maxillofacial surgery, our clinics implement standardized sterile workflows verified by biological spore indicators.
         </p>
 
-        <!-- Feature cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-8">
           <div class="p-4 rounded-2xl glass-card flex items-start gap-3.5">
             <span class="material-symbols-outlined text-secondary text-2xl mt-0.5">verified_user</span>
@@ -502,30 +545,30 @@
   </div>
 </section>
 
-<!-- ================= OUR SPECIALIST DOCTORS ================= -->
+<!-- ================= OUR SPECIALIST DOCTORS (DYNAMICALLY SWITCHES 3 vs 2 DOCTORS) ================= -->
 <section class="w-full py-20 relative overflow-hidden" id="doctors">
   <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     
     <!-- Section Header -->
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <span class="px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider inline-block mb-3">
-        World-Class Specialists
+      <span id="doctorsEyebrow" class="px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider inline-block mb-3">
+        Kot Addu Specialists
       </span>
       <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
         Meet Our Specialist Doctors
       </h2>
-      <p class="text-base sm:text-lg text-slate-600">
+      <p id="doctorsSubtitle" class="text-base sm:text-lg text-slate-600">
         Distinguished dental consultants, university professors, and surgical fellows dedicated to precision oral health in Kot Addu.
       </p>
     </div>
 
-    <!-- Doctor Cards 3-Column Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- KOT ADDU DOCTORS GRID (3 Doctors) -->
+    <div id="doctorsGridKotAddu" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       
       <!-- Doctor 1: Dr. Muhammad Javaid Iqbal -->
       <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col group border border-white/80">
         <div class="relative h-80 w-full overflow-hidden bg-slate-100">
-          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Muhammad Javaid Iqbal - Senior Dental Surgeon at Dental Hub Kot Addu" src="assets/dr-muhammad-javaid-iqbal.jpg"/>
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Muhammad Javaid Iqbal - Senior Dental Surgeon" src="assets/dr-muhammad-javaid-iqbal.jpg"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">
             <span class="px-3 py-1 rounded-full bg-primary-container text-white text-xs font-bold shadow-md flex items-center gap-1">
@@ -566,7 +609,7 @@
       <!-- Doctor 2: Dr. Ahsan Khalid -->
       <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col group border border-white/80">
         <div class="relative h-80 w-full overflow-hidden bg-slate-100">
-          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Ahsan Khalid - Consultant Orthodontist and Assistant Professor at Dental Hub Kot Addu" src="assets/dr-ahsan-khalid.jpg"/>
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Ahsan Khalid - Consultant Orthodontist" src="assets/dr-ahsan-khalid.jpg"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">
             <span class="px-3 py-1 rounded-full bg-secondary text-white text-xs font-bold shadow-md flex items-center gap-1">
@@ -607,7 +650,7 @@
       <!-- Doctor 3: Dr. Samar Nazir -->
       <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col group border border-white/80">
         <div class="relative h-80 w-full overflow-hidden bg-slate-100">
-          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Samar Nazir - Oral & Maxillofacial Surgeon at Dental Hub Kot Addu" src="assets/dr-samar-nazir.png"/>
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Samar Nazir - Oral & Maxillofacial Surgeon" src="assets/dr-samar-nazir.png"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">
             <span class="px-3 py-1 rounded-full bg-cyan-700 text-white text-xs font-bold shadow-md flex items-center gap-1">
@@ -647,6 +690,105 @@
 
     </div>
 
+    <!-- MULTAN (dE VISAGE) DOCTORS GRID (2 Doctors) -->
+    <div id="doctorsGridMultan" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      
+      <!-- Multan Doctor 1: Dr. Samar Nazir -->
+      <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col group border border-amber-100">
+        <div class="relative h-80 w-full overflow-hidden bg-slate-100">
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Samar Nazir - Oral & Maxillofacial Surgeon at dE VISAGE Multan" src="assets/dr-samar-nazir.png"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-[#6b442a] text-white text-xs font-bold shadow-md flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">local_hospital</span> Surgeon & Professor
+            </span>
+          </div>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col flex-1">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-slate-900">Dr. Samar Nazir</h3>
+            <p class="text-sm font-bold text-[#6b442a] mt-0.5">Oral & Maxillofacial Surgeon</p>
+            <p class="text-xs text-slate-500 font-medium mt-1">B.D.S, M.C.P.S • dE VISAGE Multan Consultant</p>
+          </div>
+          <div class="mb-6 flex-1">
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2.5">Areas of Expertise</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Facial Bone Fracture</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Oral Cavity Tumor</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Wisdom Tooth Surgery</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Maxillofacial Trauma</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Cyst Enucleation</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Jaw Reconstruction</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <a class="inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors" href="tel:03440486119">
+                <span class="material-symbols-outlined text-sm text-[#6b442a]">call</span>
+                <span>0344 0486119</span>
+              </a>
+              <a class="inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors" href="tel:03212562256">
+                <span class="material-symbols-outlined text-sm text-[#6b442a]">call</span>
+                <span>0321 2562256</span>
+              </a>
+            </div>
+            <button onclick="selectDoctor('samar', 'surgery')" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#6b442a] to-[#c87424] text-white font-bold text-sm hover:shadow-md transition-all cursor-pointer" type="button">
+              <span>Book Surgical Consult</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multan Doctor 2: Dr. Muhammad Javed Iqbal Malghani -->
+      <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col group border border-amber-100">
+        <div class="relative h-80 w-full overflow-hidden bg-slate-100">
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Dr. Muhammad Javed Iqbal Malghani - Senior Dental Surgeon at dE VISAGE Multan" src="assets/dr-muhammad-javaid-iqbal.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-[#c87424] text-white text-xs font-bold shadow-md flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">verified</span> Senior Surgeon
+            </span>
+          </div>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col flex-1">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-slate-900">Dr. Muhammad Javed Iqbal Malghani</h3>
+            <p class="text-sm font-bold text-[#c87424] mt-0.5">Senior Dental Surgeon</p>
+            <p class="text-xs text-slate-500 font-medium mt-1">B.D.S • Dentistry, Braces & Restorative Specialist</p>
+          </div>
+          <div class="mb-6 flex-1">
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2.5">Areas of Expertise</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Root Canal Treatment</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Crown & Bridge</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Fixed Braces</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Dental Veneers</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Teeth Whitening</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#6b442a] text-xs font-medium">Cosmetic Dentistry</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <a class="inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors" href="tel:03440486119">
+                <span class="material-symbols-outlined text-sm text-[#6b442a]">call</span>
+                <span>0344 0486119</span>
+              </a>
+              <a class="inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors" href="tel:03212562256">
+                <span class="material-symbols-outlined text-sm text-[#6b442a]">call</span>
+                <span>0321 2562256</span>
+              </a>
+            </div>
+            <button onclick="selectDoctor('malghani')" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#6b442a] to-[#c87424] text-white font-bold text-sm hover:shadow-md transition-all cursor-pointer" type="button">
+              <span>Book Consultation</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -662,7 +804,7 @@
         Our Treatments & Clinical Procedures
       </h2>
       <p class="text-base sm:text-lg text-slate-600">
-        From painless conservative restorations to surgical reconstructions, delivered with advanced digital precision.
+        From painless conservative restorations and braces to maxillofacial surgical reconstructions, delivered with digital precision.
       </p>
     </div>
 
@@ -762,7 +904,7 @@
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2">Cosmetic Dentistry</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Artistic composite bonding, laser gum depigmentation, and contouring that harmonies personal facial aesthetics.
+            Artistic composite bonding, laser gum depigmentation, and contouring that harmonize personal facial aesthetics.
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-cyan-700 text-xs font-bold">
@@ -779,11 +921,11 @@
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2">Fixed Braces</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Advanced metallic and tooth-colored ceramic bracket appliances guided by FCPS orthodontic consultants for lifelong bite perfection.
+            Advanced metallic and tooth-colored ceramic bracket appliances guided by specialist orthodontic consultants for lifelong bite perfection.
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-primary text-xs font-bold">
-          <span>Consultant Orthodontics • Book Now</span>
+          <span>Orthodontics • Book Now</span>
           <span class="material-symbols-outlined text-base group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
         </div>
       </div>
@@ -833,10 +975,10 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       
       <div class="lg:col-span-5">
-        <span class="px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider inline-block mb-3">
+        <span id="whyEyebrow" class="px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider inline-block mb-3">
           The Dental Hub Advantage
         </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+        <h2 id="whyHeading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
           Why Families in Kot Addu Trust Dental Hub
         </h2>
         <p class="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed">
@@ -847,8 +989,8 @@
             <span class="material-symbols-outlined text-3xl">support_agent</span>
           </div>
           <div>
-            <p class="text-sm font-bold text-slate-900">Emergency Dental Triage</p>
-            <p class="text-xs sm:text-sm text-slate-600">Direct on-call line: <a class="font-bold text-primary hover:underline" href="tel:03440486119">0344 0486119</a></p>
+            <p class="text-sm font-bold text-slate-900">Emergency & Booking Helpline</p>
+            <p id="whyPhones" class="text-xs sm:text-sm text-slate-600">Direct on-call line: <a class="font-bold text-primary hover:underline" href="tel:03440486119">0344 0486119</a></p>
           </div>
         </div>
       </div>
@@ -866,7 +1008,7 @@
             <span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
           </div>
           <h3 class="text-base font-bold text-slate-900 mb-2">Modern Equipment</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ultra-low radiation digital intraoral imaging, apex locators, and imported European operatory chairs.</p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ultra-low radiation digital intraoral imaging, apex locators, and modern ergonomic dental units.</p>
         </div>
         <div class="p-6 rounded-2xl glass-card glass-card-hover">
           <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-4">
@@ -899,17 +1041,17 @@
       <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
         Smile Transformations
       </h2>
-      <p class="text-base sm:text-lg text-slate-600">
-        Documented clinical outcomes across porcelain veneers, fixed orthodontic braces, and aesthetic restorations performed at Dental Hub Kot Addu.
+      <p id="resultsSubtitle" class="text-base sm:text-lg text-slate-600">
+        Documented clinical outcomes across porcelain veneers, fixed orthodontic braces, and aesthetic restorations performed by our specialists.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       
-      <!-- Case 1: Verified In-Clinic Before & After -->
+      <!-- Case 1 -->
       <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
         <div class="relative h-60 bg-slate-50 flex items-center justify-center p-1.5 overflow-hidden">
-          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="Verified clinical Before and After result at Dental Hub Kot Addu" src="assets/before-after-kot-addu.jpg"/>
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="Verified clinical Before and After result" src="assets/before-after-kot-addu.jpg"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shadow-md flex items-center gap-1">
             <span class="material-symbols-outlined text-xs">verified</span> Real Patient Case
           </div>
@@ -917,7 +1059,7 @@
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
             <p class="text-base font-bold text-slate-900">Smile Realignment & Bite Fix</p>
-            <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Direct in-clinic Before & After clinical outcome documented at Dental Hub Kot Addu.</p>
+            <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Direct in-clinic Before & After clinical outcome documented by our dental team.</p>
           </div>
           <span class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
             <span class="material-symbols-outlined text-sm">verified</span> 100% In-Clinic Result
@@ -928,7 +1070,7 @@
       <!-- Case 2 -->
       <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
-          <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Orthodontic impaction and fixed braces alignment case at Dental Hub Kot Addu" src="assets/orthodontics-braces-result.jpg"/>
+          <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Orthodontic impaction and fixed braces alignment case" src="assets/orthodontics-braces-result.jpg"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
             Fixed Braces & Impaction
           </div>
@@ -947,7 +1089,7 @@
       <!-- Case 3 -->
       <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dental clinical case showing severely fractured molar tooth restored with root canal and precision monolithic zirconia porcelain crown." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcMOoyFQ1EG3EDvX5-V72Ibmy3-6rvlEuS5SBwLtiz7wqpDzEIltaYLqEdqNZ06tPH7E8dzRhomiHQ_U9PS7pFOBZJKFvBYcNZov6o0XEZXM2sR2UTcMoB9s60he3O8MyNh1-x7orG45IGAV8KZpSsQTaBb_CbZz6rC2qCSCdUFxFftlIlRonu39DIuK0yHMgEEQJSp8uxltgjsDfXEH6LghvjMifck-J42b1FQmV3"/>
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Crown Restoration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcMOoyFQ1EG3EDvX5-V72Ibmy3-6rvlEuS5SBwLtiz7wqpDzEIltaYLqEdqNZ06tPH7E8dzRhomiHQ_U9PS7pFOBZJKFvBYcNZov6o0XEZXM2sR2UTcMoB9s60he3O8MyNh1-x7orG45IGAV8KZpSsQTaBb_CbZz6rC2qCSCdUFxFftlIlRonu39DIuK0yHMgEEQJSp8uxltgjsDfXEH6LghvjMifck-J42b1FQmV3"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
             Crown Restoration
           </div>
@@ -966,7 +1108,7 @@
       <!-- Case 4 -->
       <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Macro comparison photograph of deeply tea-stained teeth transformed into bright luminous natural white smile through in-office laser whitening." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJU6vW8a0EQ2WVKfVPUjm3PTrO8s7LnMnFoT5S6Gnyhu1H8q60ae-LWOF7d5x8THI4Sr0bNiv14KgGmMWBvaOO4C0OiNAIz_vSIxA2qrP7W72c-YULr-8wKWPv4j9AohKYSiexhLR_DYH6MEs0ivq6G2vIc9DiYLYtBpfLAEUYYumYo4S_EyrFAkvIJSwK_uhQazyNGlXBaruQRXDFoQlysxwosyJ1XuqcWZI5cXnC"/>
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Laser Brightening" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJU6vW8a0EQ2WVKfVPUjm3PTrO8s7LnMnFoT5S6Gnyhu1H8q60ae-LWOF7d5x8THI4Sr0bNiv14KgGmMWBvaOO4C0OiNAIz_vSIxA2qrP7W72c-YULr-8wKWPv4j9AohKYSiexhLR_DYH6MEs0ivq6G2vIc9DiYLYtBpfLAEUYYumYo4S_EyrFAkvIJSwK_uhQazyNGlXBaruQRXDFoQlysxwosyJ1XuqcWZI5cXnC"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
             Laser Brightening
           </div>
@@ -998,8 +1140,8 @@
       <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
         Book Your Specialist Appointment
       </h2>
-      <p class="text-base sm:text-lg text-slate-600">
-        Prompt verification within 30 minutes. Direct consultation with our senior consultants in Kot Addu.
+      <p id="appointmentSubtitle" class="text-base sm:text-lg text-slate-600">
+        Prompt verification within 30 minutes. Direct consultation at Dental Hub Kot Addu.
       </p>
     </div>
 
@@ -1008,6 +1150,20 @@
       <!-- Left: Interactive Form -->
       <div class="lg:col-span-7 glass-card p-8 md:p-10 rounded-3xl shadow-xl border border-white/90">
         <form class="space-y-6" id="dentalHubForm" onsubmit="handleAppointmentSubmit(event)">
+          
+          <!-- Clinic Branch Selection inside Form -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Selected Clinic Portal *</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">apartment</span>
+              <select id="clinicSelect" onchange="switchClinic(this.value, true)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-sky-50/70 text-slate-900 font-bold text-sm border border-sky-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
+                <option value="kot-addu">Dental Hub — Kot Addu (Main Commercial Area)</option>
+                <option value="multan">dE VISAGE — Multan (Shop 30, Metro Plaza, CHM Chowk)</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-3.5 top-3 text-slate-400 pointer-events-none">expand_more</span>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <!-- Full Name -->
             <div>
@@ -1027,7 +1183,7 @@
             </div>
           </div>
 
-          <!-- Doctor Selection -->
+          <!-- Doctor Selection (Populated dynamically per clinic) -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Specialist Doctor</label>
             <div class="relative">
@@ -1073,7 +1229,7 @@
           </button>
         </form>
 
-        <!-- Dynamic Success Confirmation Screen (Populated by JS) -->
+        <!-- Dynamic Success Confirmation Screen -->
         <div id="bookingSuccessCard" class="hidden p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-slate-900 space-y-4">
           <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-3xl text-emerald-600">check_circle</span>
@@ -1083,6 +1239,7 @@
             </div>
           </div>
           <div class="p-4 rounded-xl bg-white border border-emerald-100 text-sm space-y-2">
+            <p><strong>Clinic:</strong> <span id="summaryClinic">-</span></p>
             <p><strong>Patient:</strong> <span id="summaryName">-</span></p>
             <p><strong>Contact:</strong> <span id="summaryPhone">-</span></p>
             <p><strong>Consultant:</strong> <span id="summaryDoctor">-</span></p>
@@ -1091,9 +1248,9 @@
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <a id="whatsappConfirmBtn" href="#" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-white font-bold text-sm shadow hover:opacity-95 transition-all">
               <span class="material-symbols-outlined text-lg">chat</span>
-              <span>Send via WhatsApp</span>
+              <span>Send via WhatsApp (0344 0486119)</span>
             </a>
-            <button onclick="resetBookingForm()" type="button" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors">
+            <button onclick="resetBookingForm()" type="button" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors cursor-pointer">
               Book Another
             </button>
           </div>
@@ -1105,7 +1262,10 @@
       <div class="lg:col-span-5 flex flex-col justify-between space-y-6" id="contact">
         <!-- Direct Clinic Card -->
         <div class="p-8 rounded-3xl glass-card space-y-6 border border-white/90">
-          <h3 class="text-xl font-bold text-slate-900">Clinic Information</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="contactCardTitle" class="text-xl font-bold text-slate-900">Clinic Information</h3>
+            <span id="contactCityTag" class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold uppercase">Kot Addu</span>
+          </div>
           
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-sky-100 flex items-center justify-center text-primary flex-shrink-0">
@@ -1113,10 +1273,12 @@
             </div>
             <div>
               <p class="text-xs text-slate-400 uppercase font-bold">Emergency & Booking Phone</p>
-              <a class="text-xl font-extrabold text-primary hover:underline" href="tel:03440486119">
-                +92 344 0486119
-              </a>
-              <p class="text-xs text-slate-500 font-medium">Available on Voice Call & WhatsApp</p>
+              <div id="contactPhonesList" class="flex flex-col gap-1 mt-0.5">
+                <a class="text-xl font-extrabold text-primary hover:underline" href="tel:03440486119">
+                  +92 344 0486119
+                </a>
+              </div>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Available on Voice Call & WhatsApp</p>
             </div>
           </div>
 
@@ -1126,8 +1288,8 @@
             </div>
             <div>
               <p class="text-xs text-slate-400 uppercase font-bold">Location Address</p>
-              <p class="text-base font-bold text-slate-900">Dental Hub Multi-Specialist Clinic</p>
-              <p class="text-xs text-slate-500 font-medium">Main Commercial Area, Kot Addu, Punjab, Pakistan</p>
+              <p id="contactClinicTitle" class="text-base font-bold text-slate-900">Dental Hub Multi-Specialist Clinic</p>
+              <p id="contactAddress" class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">Main Commercial Area, Kot Addu, Punjab, Pakistan</p>
             </div>
           </div>
 
@@ -1137,7 +1299,7 @@
             </div>
             <div class="w-full">
               <p class="text-xs text-slate-400 uppercase font-bold mb-2">Clinical Timings</p>
-              <div class="space-y-1.5 text-xs">
+              <div id="contactTimingsBox" class="space-y-1.5 text-xs">
                 <div class="flex justify-between items-center py-1 border-b border-slate-100">
                   <span class="font-medium text-slate-700">Mon, Tue, Wed</span>
                   <span class="font-bold text-slate-900 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">04:00 PM – 09:00 PM</span>
@@ -1161,13 +1323,13 @@
 
         <!-- Stylized Map Container -->
         <div class="rounded-3xl overflow-hidden glass-card shadow-md relative border border-white/90">
-          <div class="w-full h-48 bg-cover bg-center" data-location="Kot Addu, Pakistan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFfzhdc6IFG4Oz4TGNPZVH7bIy-DKIlac8RU1hM1JjaWno0k17mbxbeGqfhu9PKBEQsG6E5LXTyrFxDazDEh_N0xCxGhrTa5lnkW59_TdcaV-XNA82thFb2Y37OyIZjO1CrwJ5IexWCDA5dgSnP679YuUALZAboOMqMQnDMC632f2F6H4xcZH23EIaxG9FT2b5b1LbCiO86pg19le13UwOe86kUrnANAWpqit_9T6o')"></div>
-          <div class="p-4 bg-white/90 backdrop-blur-sm flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary text-xl">directions</span>
-              <span class="text-xs font-bold text-slate-900">Easily accessible in Central Kot Addu</span>
+          <div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFfzhdc6IFG4Oz4TGNPZVH7bIy-DKIlac8RU1hM1JjaWno0k17mbxbeGqfhu9PKBEQsG6E5LXTyrFxDazDEh_N0xCxGhrTa5lnkW59_TdcaV-XNA82thFb2Y37OyIZjO1CrwJ5IexWCDA5dgSnP679YuUALZAboOMqMQnDMC632f2F6H4xcZH23EIaxG9FT2b5b1LbCiO86pg19le13UwOe86kUrnANAWpqit_9T6o')"></div>
+          <div class="p-4 bg-white/90 backdrop-blur-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-primary text-xl flex-shrink-0">directions</span>
+              <span id="mapCaption" class="text-xs font-bold text-slate-900 truncate">Easily accessible in Central Kot Addu</span>
             </div>
-            <a class="px-3.5 py-1.5 rounded-full bg-sky-100 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors cursor-pointer" href="https://www.google.com/maps/search/?api=1&query=Dental+Hub+Kot+Addu" rel="noopener noreferrer" target="_blank">
+            <a id="mapDirectionsLink" class="px-3.5 py-1.5 rounded-full bg-sky-100 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors cursor-pointer flex-shrink-0" href="https://www.google.com/maps/search/?api=1&query=Dental+Hub+Kot+Addu" rel="noopener noreferrer" target="_blank">
               Open Directions
             </a>
           </div>
@@ -1177,7 +1339,7 @@
         <div class="p-5 rounded-2xl bg-teal-50/80 border border-teal-200/80 flex items-center gap-3.5">
           <span class="material-symbols-outlined text-secondary text-3xl flex-shrink-0">verified</span>
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong class="font-bold text-slate-900">Complimentary First Evaluation:</strong> Digital intraoral camera scan & step-by-step diagnostic consultation included with your specialist appointment.
+            <strong class="font-bold text-slate-900">Complimentary First Evaluation:</strong> Digital intraoral consultation & clear treatment roadmap included with your specialist appointment.
           </p>
         </div>
 
@@ -1188,8 +1350,8 @@
 </section>
 
 <!-- ================= FLOATING WHATSAPP CTA ================= -->
-<div class="fixed bottom-6 right-6 z-40">
-  <a class="group flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all" href="https://wa.me/923440486119?text=Hello%20Dental%20Hub%20Kot%20Addu,%20I%20would%20like%20to%20book%20a%20consultation" rel="noopener noreferrer" target="_blank">
+<div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
+  <a id="floatingWhatsappBtn" class="group flex items-center gap-2.5 sm:gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all" href="https://wa.me/923440486119?text=Hello%20Dental%20Hub%20Kot%20Addu,%20I%20would%20like%20to%20book%20a%20consultation" rel="noopener noreferrer" target="_blank">
     <span class="relative flex h-3 w-3">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
       <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
@@ -1209,12 +1371,16 @@
       
       <div class="md:col-span-1 flex flex-col gap-3">
         <div class="flex items-center gap-3">
-          <img src="assets/dental-hub-logo.png" alt="Dental Hub Kot Addu Logo" class="w-10 h-10 rounded-full object-contain bg-white p-0.5 ring-2 ring-sky-300" />
-          <span class="text-xl font-extrabold text-white">Dental Hub</span>
+          <img id="footerLogo" src="assets/dental-hub-logo.png" alt="Clinic Logo" class="w-10 h-10 rounded-full object-contain bg-white p-0.5 ring-2 ring-sky-300" />
+          <span id="footerBrandName" class="text-xl font-extrabold text-white">Dental Hub</span>
         </div>
-        <p class="text-xs text-slate-400 leading-relaxed">
+        <p id="footerDescription" class="text-xs text-slate-400 leading-relaxed">
           Specialized multi-disciplinary oral healthcare & advanced dental clinic based in Kot Addu, Punjab, Pakistan.
         </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="switchClinic('kot-addu'); window.scrollTo({top:0, behavior:'smooth'});" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-700 text-[11px] font-semibold text-sky-300 transition-colors cursor-pointer">Dental Hub (Kot Addu)</button>
+          <button type="button" onclick="switchClinic('multan'); window.scrollTo({top:0, behavior:'smooth'});" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-[#6b442a] text-[11px] font-semibold text-amber-300 transition-colors cursor-pointer">dE VISAGE (Multan)</button>
+        </div>
       </div>
 
       <div class="flex flex-col gap-2">
@@ -1227,15 +1393,17 @@
 
       <div class="flex flex-col gap-2">
         <span class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">Contact Info</span>
-        <span class="text-xs sm:text-sm text-slate-400 flex items-center gap-2">
-          <span class="material-symbols-outlined text-teal-400 text-base">pin_drop</span>
-          Kot Addu, Punjab, Pakistan
+        <span id="footerAddress" class="text-xs sm:text-sm text-slate-400 flex items-start gap-2">
+          <span class="material-symbols-outlined text-teal-400 text-base mt-0.5">pin_drop</span>
+          <span>Kot Addu, Punjab, Pakistan</span>
         </span>
-        <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-2" href="tel:+923440486119">
-          <span class="material-symbols-outlined text-teal-400 text-base">call</span>
-          +92 344 0486119
-        </a>
-        <div class="flex flex-col gap-1 text-xs text-slate-400">
+        <div id="footerPhones" class="flex flex-col gap-1">
+          <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-2" href="tel:+923440486119">
+            <span class="material-symbols-outlined text-teal-400 text-base">call</span>
+            +92 344 0486119
+          </a>
+        </div>
+        <div id="footerTimings" class="flex flex-col gap-1 text-xs text-slate-400 mt-1">
           <div class="flex items-center gap-1.5 text-slate-300 font-semibold mb-0.5">
             <span class="material-symbols-outlined text-teal-400 text-sm">schedule</span>
             <span>Clinical Timings:</span>
@@ -1249,7 +1417,7 @@
 
       <div class="flex flex-col gap-2">
         <span class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">Quick Appointment</span>
-        <p class="text-xs text-slate-400 mb-2 leading-relaxed">Need prompt assistance or tooth triage? Reserve your specialist slot today.</p>
+        <p class="text-xs text-slate-400 mb-2 leading-relaxed">Need prompt assistance or specialist consultation? Reserve your slot today.</p>
         <a onclick="scrollToAppointment()" class="inline-block text-center px-4 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold hover:shadow-lg hover:shadow-sky-500/25 transition-all cursor-pointer" href="#appointment">
           Schedule Visit
         </a>
@@ -1258,13 +1426,321 @@
     </div>
 
     <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-xs text-slate-500">© 2025 Dental Hub Kot Addu. All rights reserved.</span>
-      <span class="text-xs text-teal-400 font-semibold">Excellence in Precision Oral Health</span>
+      <span id="footerCopyright" class="text-xs text-slate-500">© 2025 Dental Hub Kot Addu & dE VISAGE Multan. All rights reserved.</span>
+      <span class="text-xs text-teal-400 font-semibold">Excellence in Precision Oral & Maxillofacial Health</span>
     </div>
   </div>
 </footer>
 
 <script>
+// ================= DUAL CLINIC PORTAL DATA & SWITCHING =================
+const CLINIC_DATA = {
+  'kot-addu': {
+    id: 'kot-addu',
+    pageTitle: 'Dental Hub Kot Addu | Multi-Specialist Dental Clinic',
+    logo: 'assets/dental-hub-logo.png',
+    brandHtml: 'Dental<span class="text-primary-container">Hub</span>',
+    plainName: 'Dental Hub (Kot Addu)',
+    city: 'Kot Addu',
+    subtitle: 'Multi-Specialist Dental Care',
+    badgeMain: "Kot Addu's Premier Multi-Specialty Dental Center",
+    badgeSub: 'Emergency Care Available',
+    heroBg: 'assets/clinic-hero-bg.jpg',
+    heroBgPos: 'object-[center_82%]',
+    heroDescription: 'Dental Hub brings together distinguished specialist doctors under one roof in Kot Addu for complete restorative dental, orthodontic, and maxillofacial surgical excellence.',
+    heroStatDoctors: '3 Specialists',
+    heroStatDoctorsSub: 'FCPS & MCPS Fellows',
+    heroStatCitySub: 'Kot Addu Branch',
+    heroRightImg: 'assets/surgical-team-live.jpg',
+    heroCardTitle: 'Advanced Surgical Unit',
+    heroCardSub: 'Class-B Hospital Operatory in Kot Addu',
+    heroCardTag: 'Active OT',
+    trustDocHeading: '3 Specialist Doctors',
+    trustDocDesc: 'Senior Dental Surgeon, Consultant Orthodontist & Oral Maxillofacial Surgeon practicing collaboratively.',
+    aboutEyebrow: 'About Dental Hub Kot Addu',
+    aboutPara1: 'Dental Hub is Kot Addu’s leading integrated multi-specialist center designed to dismantle traditional dental phobia. By bringing recognized university professors, FCPS orthodontic specialists, and senior maxillofacial surgeons into a single synchronized facility, we eliminate fragmented treatments and referral delays.',
+    aboutSecondImg: 'assets/clinic-waiting-lounge.jpg',
+    aboutSecondImgLabel: 'Patient Lounge',
+    doctorsEyebrow: 'Kot Addu Specialists',
+    doctorsSubtitle: 'Distinguished dental consultants, university professors, and surgical fellows dedicated to precision oral health in Kot Addu.',
+    whyEyebrow: 'The Dental Hub Advantage',
+    whyHeading: 'Why Families in Kot Addu Trust Dental Hub',
+    whyPhonesHtml: 'Direct on-call line: <a class="font-bold text-primary hover:underline" href="tel:03440486119">0344 0486119</a>',
+    appointmentSubtitle: 'Prompt verification within 30 minutes. Direct consultation at Dental Hub Kot Addu.',
+    contactCityTag: 'Kot Addu',
+    contactClinicTitle: 'Dental Hub Multi-Specialist Clinic',
+    contactAddress: 'Main Commercial Area, Kot Addu, Punjab, Pakistan',
+    mapCaption: 'Easily accessible in Central Kot Addu',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dental+Hub+Kot+Addu',
+    whatsappGreeting: 'Hello Dental Hub Kot Addu, I would like to book a consultation',
+    footerBrandName: 'Dental Hub',
+    footerDescription: 'Specialized multi-disciplinary oral healthcare & advanced dental clinic based in Kot Addu, Punjab, Pakistan.',
+    footerAddress: 'Main Commercial Area, Kot Addu, Punjab, Pakistan',
+    phones: [
+      { label: '+92 344 0486119', href: 'tel:+923440486119' }
+    ],
+    doctorsOptions: [
+      { value: 'any', text: 'Any Available Senior Specialist' },
+      { value: 'javaid', text: 'Dr. Muhammad Javaid Iqbal (Senior Dental Surgeon)' },
+      { value: 'ahsan', text: 'Dr. Ahsan Khalid (Consultant Orthodontist • Fixed Braces)' },
+      { value: 'samar', text: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon)' }
+    ],
+    timingsHtml: `
+      <div class="flex justify-between items-center py-1 border-b border-slate-100">
+        <span class="font-medium text-slate-700">Mon, Tue, Wed</span>
+        <span class="font-bold text-slate-900 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">04:00 PM – 09:00 PM</span>
+      </div>
+      <div class="flex justify-between items-center py-1 border-b border-slate-100">
+        <span class="font-medium text-rose-600">Thursday</span>
+        <span class="font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Closed</span>
+      </div>
+      <div class="flex justify-between items-center py-1 border-b border-slate-100">
+        <span class="font-medium text-slate-700">Fri, Sat</span>
+        <span class="font-bold text-slate-900 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">04:00 PM – 09:00 PM</span>
+      </div>
+      <div class="flex justify-between items-center py-1">
+        <span class="font-medium text-emerald-800">Sunday</span>
+        <span class="font-bold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">10:00 AM – 03:00 PM</span>
+      </div>
+    `,
+    footerTimingsHtml: `
+      <div class="flex items-center gap-1.5 text-slate-300 font-semibold mb-0.5">
+        <span class="material-symbols-outlined text-teal-400 text-sm">schedule</span>
+        <span>Clinical Timings:</span>
+      </div>
+      <span class="pl-5">Mon, Tue, Wed: 4:00 PM – 9:00 PM</span>
+      <span class="pl-5 text-rose-400 font-medium">Thursday: Closed</span>
+      <span class="pl-5">Fri, Sat: 4:00 PM – 9:00 PM</span>
+      <span class="pl-5 text-teal-300 font-medium">Sunday: 10:00 AM – 3:00 PM</span>
+    `
+  },
+  'multan': {
+    id: 'multan',
+    pageTitle: 'dE VISAGE Multan | Dentistry • Maxillofacial • Braces',
+    logo: 'assets/de-visage-logo.jpg',
+    brandHtml: 'dE <span class="text-[#c87424]">VISAGE</span>',
+    plainName: 'dE VISAGE (Multan)',
+    city: 'Multan',
+    subtitle: 'Dentistry • Maxillofacial • Braces',
+    badgeMain: 'dE VISAGE Multan • Dentistry, Maxillofacial & Braces',
+    badgeSub: 'Metro Plaza, CHM Chowk',
+    heroBg: 'assets/de-visage-clinic.jpg',
+    heroBgPos: 'object-center',
+    heroDescription: 'dE VISAGE brings expert Dentistry, Oral & Maxillofacial Surgery, and Orthodontics (Braces) to the heart of Multan at Shop 30, Metro Plaza, CHM Chowk, Opposite Chughtai Lab.',
+    heroStatDoctors: '2 Specialists',
+    heroStatDoctorsSub: 'Maxillofacial & Senior Dental',
+    heroStatCitySub: 'Multan Branch',
+    heroRightImg: 'assets/de-visage-clinic.jpg',
+    heroCardTitle: 'dE VISAGE Operatory',
+    heroCardSub: 'Shop 30, Metro Plaza, CHM Chowk, Multan',
+    heroCardTag: 'Multan',
+    trustDocHeading: '2 Specialist Doctors',
+    trustDocDesc: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon) & Dr. Muhammad Javed Iqbal Malghani (Senior Dental Surgeon).',
+    aboutEyebrow: 'About dE VISAGE Multan',
+    aboutPara1: 'dE VISAGE in Multan offers comprehensive Dentistry, Maxillofacial Surgery, and Braces under senior specialist consultants. Located conveniently at Shop 30, Metro Plaza, CHM Chowk, Opposite Chughtai Lab, our Multan clinic combines modern dental operatory equipment with compassionate specialist care.',
+    aboutSecondImg: 'assets/de-visage-clinic.jpg',
+    aboutSecondImgLabel: 'dE VISAGE Multan Unit',
+    doctorsEyebrow: 'dE VISAGE Multan Specialists',
+    doctorsSubtitle: 'Consult with Dr. Samar Nazir and Dr. Muhammad Javed Iqbal Malghani in Multan for specialized dental, braces, and maxillofacial care.',
+    whyEyebrow: 'The dE VISAGE Advantage',
+    whyHeading: 'Why Families in Multan Trust dE VISAGE',
+    whyPhonesHtml: 'Call directly: <a class="font-bold text-[#6b442a] hover:underline" href="tel:03440486119">0344 0486119</a> &bull; <a class="font-bold text-[#6b442a] hover:underline" href="tel:03212562256">0321 2562256</a>',
+    appointmentSubtitle: 'Prompt verification within 30 minutes. Direct consultation at dE VISAGE Multan.',
+    contactCityTag: 'Multan',
+    contactClinicTitle: 'dE VISAGE — Dentistry • Maxillofacial • Braces',
+    contactAddress: 'Shop 30, Metro Plaza, CHM Chowk, Opposite Chughtai Lab, Multan, Pakistan, 60000',
+    mapCaption: 'Metro Plaza, CHM Chowk (Opp. Chughtai Lab), Multan',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Metro+Plaza+CHM+Chowk+Multan+Pakistan',
+    whatsappGreeting: 'Hello dE VISAGE Multan, I would like to book a consultation',
+    footerBrandName: 'dE VISAGE',
+    footerDescription: 'Dentistry, Maxillofacial Surgery & Braces specialist clinic located at Shop 30, Metro Plaza, CHM Chowk, Multan, Pakistan.',
+    footerAddress: 'Shop 30, Metro Plaza, CHM Chowk, Opp. Chughtai Lab, Multan 60000',
+    phones: [
+      { label: '+92 344 0486119', href: 'tel:+923440486119' },
+      { label: '+92 321 2562256', href: 'tel:+923212562256' }
+    ],
+    doctorsOptions: [
+      { value: 'any', text: 'Any Available Specialist (dE VISAGE Multan)' },
+      { value: 'samar', text: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon)' },
+      { value: 'malghani', text: 'Dr. Muhammad Javed Iqbal Malghani (Senior Dental Surgeon)' }
+    ],
+    timingsHtml: `
+      <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-950 font-medium leading-relaxed">
+        Clinic timings will be updated shortly. Please call <a href="tel:03440486119" class="font-bold underline">0344 0486119</a> or <a href="tel:03212562256" class="font-bold underline">0321 2562256</a> for current Multan appointment slots.
+      </div>
+    `,
+    footerTimingsHtml: `
+      <div class="flex items-center gap-1.5 text-slate-300 font-semibold mb-0.5">
+        <span class="material-symbols-outlined text-amber-400 text-sm">schedule</span>
+        <span>Clinical Timings:</span>
+      </div>
+      <span class="pl-5 text-amber-300">By Appointment (Updating Soon)</span>
+    `
+  }
+};
+
+let activeClinicId = 'kot-addu';
+
+function switchClinic(clinicId, fromForm) {
+  const data = CLINIC_DATA[clinicId];
+  if (!data) return;
+  activeClinicId = clinicId;
+
+  // Title & Favicon
+  document.title = data.pageTitle;
+  const fav = document.getElementById('pageFavicon');
+  if (fav) fav.href = data.logo;
+
+  // Navbar
+  document.getElementById('navLogo').src = data.logo;
+  document.getElementById('navBrandName').innerHTML = data.brandHtml;
+  document.getElementById('navCityBadge').textContent = data.city;
+  document.getElementById('navSubtitle').textContent = data.subtitle;
+
+  const isMultan = clinicId === 'multan';
+  const navCityBadge = document.getElementById('navCityBadge');
+  navCityBadge.className = isMultan
+    ? 'hidden sm:inline-block px-2 py-0.5 rounded-full bg-amber-100 text-[#6b442a] text-[10px] font-bold tracking-wide uppercase'
+    : 'hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold tracking-wide uppercase';
+
+  // Header & Drawer Toggle Buttons
+  const navBtnKot = document.getElementById('navBtnKotAddu');
+  const navBtnMul = document.getElementById('navBtnMultan');
+  if (isMultan) {
+    navBtnKot.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
+    navBtnMul.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer bg-[#6b442a] text-white shadow-sm';
+  } else {
+    navBtnKot.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer bg-white text-primary shadow-sm';
+    navBtnMul.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
+  }
+
+  // Mobile Drawer Header & Buttons
+  document.getElementById('drawerLogo').src = data.logo;
+  document.getElementById('drawerTitle').textContent = isMultan ? 'dE VISAGE' : 'Dental Hub';
+  document.getElementById('drawerCity').textContent = isMultan ? 'Multan Clinic' : 'Kot Addu Clinic';
+  const dKot = document.getElementById('drawerBtnKotAddu');
+  const dMul = document.getElementById('drawerBtnMultan');
+  if (isMultan) {
+    dKot.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer';
+    dMul.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#6b442a] text-white shadow-sm cursor-pointer';
+  } else {
+    dKot.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-primary text-white shadow-sm cursor-pointer';
+    dMul.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer';
+  }
+
+  // Dual Portal Banner Cards
+  document.getElementById('portalActiveStatus').textContent = 'Active: ' + data.plainName;
+  const cardKot = document.getElementById('portalCardKotAddu');
+  const cardMul = document.getElementById('portalCardMultan');
+  const chkKot = document.getElementById('portalCheckKotAddu');
+  const chkMul = document.getElementById('portalCheckMultan');
+  if (isMultan) {
+    cardKot.className = 'text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white/90 hover:border-sky-400 hover:bg-sky-50/30 shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group';
+    chkKot.textContent = 'radio_button_unchecked';
+    chkKot.className = 'material-symbols-outlined text-slate-300 text-2xl flex-shrink-0';
+    cardMul.className = 'text-left p-3.5 sm:p-4 rounded-2xl border-2 border-[#6b442a] bg-amber-50/70 shadow-md transition-all flex items-center justify-between gap-3 cursor-pointer group';
+    chkMul.textContent = 'check_circle';
+    chkMul.className = 'material-symbols-outlined text-[#6b442a] text-2xl flex-shrink-0';
+  } else {
+    cardKot.className = 'text-left p-3.5 sm:p-4 rounded-2xl border-2 border-primary bg-sky-50/70 shadow-md transition-all flex items-center justify-between gap-3 cursor-pointer group';
+    chkKot.textContent = 'check_circle';
+    chkKot.className = 'material-symbols-outlined text-primary text-2xl flex-shrink-0';
+    cardMul.className = 'text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white/90 hover:border-amber-400 hover:bg-amber-50/30 shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group';
+    chkMul.textContent = 'radio_button_unchecked';
+    chkMul.className = 'material-symbols-outlined text-slate-300 text-2xl flex-shrink-0';
+  }
+
+  // Hero Section
+  const heroBgImg = document.getElementById('heroBgImage');
+  heroBgImg.src = data.heroBg;
+  heroBgImg.className = `w-full h-full object-cover ${data.heroBgPos} brightness-[1.03] contrast-[1.05] transition-all duration-500`;
+  document.getElementById('heroBadgeMain').textContent = data.badgeMain;
+  document.getElementById('heroBadgeSub').textContent = data.badgeSub;
+  document.getElementById('heroTitleAccent').className = isMultan ? 'text-gradient-visage' : 'text-gradient';
+  document.getElementById('heroDescription').textContent = data.heroDescription;
+  document.getElementById('heroStatDoctors').textContent = data.heroStatDoctors;
+  document.getElementById('heroStatDoctorsSub').textContent = data.heroStatDoctorsSub;
+  document.getElementById('heroStatCitySub').textContent = data.heroStatCitySub;
+  document.getElementById('heroRightImg').src = data.heroRightImg;
+  document.getElementById('heroCardTitle').textContent = data.heroCardTitle;
+  document.getElementById('heroCardSub').textContent = data.heroCardSub;
+  document.getElementById('heroCardTag').textContent = data.heroCardTag;
+
+  // Trust & About
+  document.getElementById('trustDocHeading').textContent = data.trustDocHeading;
+  document.getElementById('trustDocDesc').textContent = data.trustDocDesc;
+  document.getElementById('aboutEyebrow').textContent = data.aboutEyebrow;
+  document.getElementById('aboutPara1').textContent = data.aboutPara1;
+  document.getElementById('aboutSecondImg').src = data.aboutSecondImg;
+  document.getElementById('aboutSecondImgLabel').textContent = data.aboutSecondImgLabel;
+
+  // Doctors Grids (3 in Kot Addu, 2 in Multan)
+  document.getElementById('doctorsEyebrow').textContent = data.doctorsEyebrow;
+  document.getElementById('doctorsSubtitle').textContent = data.doctorsSubtitle;
+  if (isMultan) {
+    document.getElementById('doctorsGridKotAddu').classList.add('hidden');
+    document.getElementById('doctorsGridMultan').classList.remove('hidden');
+  } else {
+    document.getElementById('doctorsGridKotAddu').classList.remove('hidden');
+    document.getElementById('doctorsGridMultan').classList.add('hidden');
+  }
+
+  // Why Choose Us
+  document.getElementById('whyEyebrow').textContent = data.whyEyebrow;
+  document.getElementById('whyHeading').textContent = data.whyHeading;
+  document.getElementById('whyPhones').innerHTML = data.whyPhonesHtml;
+
+  // Appointment Form & Contact Info
+  document.getElementById('appointmentSubtitle').textContent = data.appointmentSubtitle;
+  const clinicSelect = document.getElementById('clinicSelect');
+  if (clinicSelect && clinicSelect.value !== clinicId) {
+    clinicSelect.value = clinicId;
+  }
+
+  const docSelect = document.getElementById('doctorSelect');
+  if (docSelect) {
+    docSelect.innerHTML = '';
+    data.doctorsOptions.forEach(opt => {
+      const el = document.createElement('option');
+      el.value = opt.value;
+      el.textContent = opt.text;
+      docSelect.appendChild(el);
+    });
+  }
+
+  document.getElementById('contactCityTag').textContent = data.contactCityTag;
+  document.getElementById('contactCityTag').className = isMultan
+    ? 'px-2.5 py-1 rounded-full bg-amber-100 text-[#6b442a] text-[11px] font-bold uppercase'
+    : 'px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold uppercase';
+  document.getElementById('contactClinicTitle').textContent = data.contactClinicTitle;
+  document.getElementById('contactAddress').textContent = data.contactAddress;
+  document.getElementById('contactTimingsBox').innerHTML = data.timingsHtml;
+  document.getElementById('mapCaption').textContent = data.mapCaption;
+  document.getElementById('mapDirectionsLink').href = data.mapUrl;
+
+  const phonesHtml = data.phones.map(p =>
+    `<a class="text-lg sm:text-xl font-extrabold text-primary hover:underline" href="${p.href}">${p.label}</a>`
+  ).join('');
+  document.getElementById('contactPhonesList').innerHTML = phonesHtml;
+
+  // Floating WhatsApp
+  document.getElementById('floatingWhatsappBtn').href = `https://wa.me/923440486119?text=${encodeURIComponent(data.whatsappGreeting)}`;
+
+  // Footer
+  document.getElementById('footerLogo').src = data.logo;
+  document.getElementById('footerBrandName').textContent = data.footerBrandName;
+  document.getElementById('footerDescription').textContent = data.footerDescription;
+  document.getElementById('footerAddress').innerHTML = `<span class="material-symbols-outlined text-teal-400 text-base mt-0.5">pin_drop</span><span>${data.footerAddress}</span>`;
+  document.getElementById('footerPhones').innerHTML = data.phones.map(p =>
+    `<a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-2" href="${p.href}"><span class="material-symbols-outlined text-teal-400 text-base">call</span>${p.label}</a>`
+  ).join('');
+  document.getElementById('footerTimings').innerHTML = data.footerTimingsHtml;
+
+  if (!fromForm) {
+    // Keep user scroll natural; only update URL hash cleanly if needed
+  }
+}
+
 // Smooth scroll to appointment and focus name input
 function scrollToAppointment() {
   const el = document.getElementById('appointment');
@@ -1298,9 +1774,13 @@ function selectService(serviceId) {
   }
   const docSelect = document.getElementById('doctorSelect');
   if (docSelect) {
-    if (serviceId === 'braces') docSelect.value = 'ahsan';
-    else if (serviceId === 'surgery') docSelect.value = 'samar';
-    else docSelect.value = 'javaid';
+    if (activeClinicId === 'multan') {
+      docSelect.value = serviceId === 'surgery' ? 'samar' : 'malghani';
+    } else {
+      if (serviceId === 'braces') docSelect.value = 'ahsan';
+      else if (serviceId === 'surgery') docSelect.value = 'samar';
+      else docSelect.value = 'javaid';
+    }
   }
   scrollToAppointment();
 }
@@ -1308,6 +1788,7 @@ function selectService(serviceId) {
 // Handle appointment submission with WhatsApp integration
 function handleAppointmentSubmit(event) {
   event.preventDefault();
+  const clinicName = CLINIC_DATA[activeClinicId].plainName;
   const name = document.getElementById('patientName').value.trim();
   const phone = document.getElementById('patientPhone').value.trim();
   const docSelect = document.getElementById('doctorSelect');
@@ -1317,14 +1798,16 @@ function handleAppointmentSubmit(event) {
   const notes = document.getElementById('patientNotes').value.trim();
 
   // Populate summary card
+  document.getElementById('summaryClinic').textContent = clinicName;
   document.getElementById('summaryName').textContent = name || 'Valued Patient';
   document.getElementById('summaryPhone').textContent = phone || '-';
   document.getElementById('summaryDoctor').textContent = docText;
   document.getElementById('summaryService').textContent = servText;
 
   // Prepare WhatsApp message
-  let msg = `*Appointment Request - Dental Hub Kot Addu*%0A` +
+  let msg = `*Appointment Request - ${encodeURIComponent(clinicName)}*%0A` +
             `----------------------------------%0A` +
+            `*🏥 Clinic:* ${encodeURIComponent(clinicName)}%0A` +
             `*👤 Patient Name:* ${encodeURIComponent(name)}%0A` +
             `*📱 Phone / WhatsApp:* ${encodeURIComponent(phone)}%0A` +
             `*🩺 Specialist:* ${encodeURIComponent(docText)}%0A` +
@@ -1340,14 +1823,41 @@ function handleAppointmentSubmit(event) {
   document.getElementById('bookingSuccessCard').scrollIntoView({ behavior: 'smooth' });
 }
 
+// Mobile Menu Controls
+function openMobileMenu() {
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  if (drawer) drawer.classList.remove('translate-x-full');
+  if (backdrop) backdrop.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMenu() {
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  if (drawer) drawer.classList.add('translate-x-full');
+  if (backdrop) backdrop.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
 // Reset booking form
 function resetBookingForm() {
   const form = document.getElementById('dentalHubForm');
   form.reset();
+  document.getElementById('clinicSelect').value = activeClinicId;
   form.classList.remove('hidden');
   document.getElementById('bookingSuccessCard').classList.add('hidden');
   scrollToAppointment();
 }
+
+// Initialize URL param/hash if linked directly to Multan
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.toLowerCase();
+  if (params.get('clinic') === 'multan' || hash === '#multan' || hash === '#de-visage') {
+    switchClinic('multan');
+  }
+});
 </script>
 </body>
 </html>
