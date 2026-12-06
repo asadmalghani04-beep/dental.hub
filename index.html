@@ -482,8 +482,8 @@
       <div class="lg:col-span-5 grid grid-cols-2 gap-4">
         <div class="space-y-4">
           <div class="rounded-2xl overflow-hidden shadow-md group relative">
-            <img class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Clinical dental treatment procedure" src="assets/dental-treatment-procedure.jpg"/>
-            <div class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium">Sterile Operatory</div>
+            <img id="aboutFirstImg" class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Clinical dental treatment procedure" src="assets/dental-treatment-procedure.jpg"/>
+            <div id="aboutFirstImgLabel" class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium">Sterile Operatory</div>
           </div>
           <div class="p-6 rounded-2xl glass-card flex flex-col justify-center">
             <span class="text-4xl font-extrabold text-primary mb-1">15+</span>
@@ -707,8 +707,8 @@
         <div class="p-6 md:p-8 flex flex-col flex-1">
           <div class="mb-4">
             <h3 class="text-xl font-bold text-slate-900">Dr. Samar Nazir</h3>
-            <p class="text-sm font-bold text-[#6b442a] mt-0.5">Oral & Maxillofacial Surgeon</p>
-            <p class="text-xs text-slate-500 font-medium mt-1">B.D.S, M.C.P.S • dE VISAGE Multan Consultant</p>
+            <p class="text-sm font-bold text-[#6b442a] mt-0.5">Assistant Professor &bull; Oral & Maxillofacial Surgeon</p>
+            <p class="text-xs text-slate-500 font-medium mt-1">HOD Oral Medicine, CMH Institute of Medical Sciences</p>
           </div>
           <div class="mb-6 flex-1">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2.5">Areas of Expertise</p>
@@ -755,7 +755,7 @@
           <div class="mb-4">
             <h3 class="text-xl font-bold text-slate-900">Dr. Muhammad Javed Iqbal Malghani</h3>
             <p class="text-sm font-bold text-[#c87424] mt-0.5">Senior Dental Surgeon</p>
-            <p class="text-xs text-slate-500 font-medium mt-1">B.D.S • Dentistry, Braces & Restorative Specialist</p>
+            <p class="text-xs text-slate-500 font-medium mt-1">Specialist, Operative & Restorative Dentist • Nishtar Institute of Dentistry Multan</p>
           </div>
           <div class="mb-6 flex-1">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2.5">Areas of Expertise</p>
@@ -1459,6 +1459,8 @@ const CLINIC_DATA = {
     trustDocDesc: 'Senior Dental Surgeon, Consultant Orthodontist & Oral Maxillofacial Surgeon practicing collaboratively.',
     aboutEyebrow: 'About Dental Hub Kot Addu',
     aboutPara1: 'Dental Hub is Kot Addu’s leading integrated multi-specialist center designed to dismantle traditional dental phobia. By bringing recognized university professors, FCPS orthodontic specialists, and senior maxillofacial surgeons into a single synchronized facility, we eliminate fragmented treatments and referral delays.',
+    aboutFirstImg: 'assets/dental-treatment-procedure.jpg',
+    aboutFirstImgLabel: 'Sterile Operatory',
     aboutSecondImg: 'assets/clinic-waiting-lounge.jpg',
     aboutSecondImgLabel: 'Patient Lounge',
     doctorsEyebrow: 'Kot Addu Specialists',
@@ -1530,16 +1532,18 @@ const CLINIC_DATA = {
     heroStatDoctors: '2 Specialists',
     heroStatDoctorsSub: 'Maxillofacial & Senior Dental',
     heroStatCitySub: 'Multan Branch',
-    heroRightImg: 'assets/de-visage-clinic.jpg',
-    heroCardTitle: 'dE VISAGE Operatory',
+    heroRightImg: 'assets/de-visage-exterior.jpg',
+    heroCardTitle: 'dE VISAGE Multan',
     heroCardSub: 'Shop 30, Metro Plaza, CHM Chowk, Multan',
     heroCardTag: 'Multan',
     trustDocHeading: '2 Specialist Doctors',
     trustDocDesc: 'Dr. Samar Nazir (Oral & Maxillofacial Surgeon) & Dr. Muhammad Javed Iqbal Malghani (Senior Dental Surgeon).',
     aboutEyebrow: 'About dE VISAGE Multan',
     aboutPara1: 'dE VISAGE in Multan offers comprehensive Dentistry, Maxillofacial Surgery, and Braces under senior specialist consultants. Located conveniently at Shop 30, Metro Plaza, CHM Chowk, Opposite Chughtai Lab, our Multan clinic combines modern dental operatory equipment with compassionate specialist care.',
+    aboutFirstImg: 'assets/de-visage-exterior.jpg',
+    aboutFirstImgLabel: 'dE VISAGE Multan Front',
     aboutSecondImg: 'assets/de-visage-clinic.jpg',
-    aboutSecondImgLabel: 'dE VISAGE Multan Unit',
+    aboutSecondImgLabel: 'dE VISAGE Operatory',
     doctorsEyebrow: 'dE VISAGE Multan Specialists',
     doctorsSubtitle: 'Consult with Dr. Samar Nazir and Dr. Muhammad Javed Iqbal Malghani in Multan for specialized dental, braces, and maxillofacial care.',
     whyEyebrow: 'The dE VISAGE Advantage',
@@ -1671,6 +1675,8 @@ function switchClinic(clinicId, fromForm) {
   document.getElementById('trustDocDesc').textContent = data.trustDocDesc;
   document.getElementById('aboutEyebrow').textContent = data.aboutEyebrow;
   document.getElementById('aboutPara1').textContent = data.aboutPara1;
+  document.getElementById('aboutFirstImg').src = data.aboutFirstImg;
+  document.getElementById('aboutFirstImgLabel').textContent = data.aboutFirstImgLabel;
   document.getElementById('aboutSecondImg').src = data.aboutSecondImg;
   document.getElementById('aboutSecondImgLabel').textContent = data.aboutSecondImgLabel;
 
