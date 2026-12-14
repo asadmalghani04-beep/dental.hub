@@ -44,6 +44,9 @@
       position: relative;
       scroll-behavior: smooth;
     }
+    section[id], div[id="contact"] {
+      scroll-margin-top: 88px;
+    }
     *, ::before, ::after {
       box-sizing: border-box;
     }
@@ -176,7 +179,7 @@
       </a>
 
       <!-- Book Appointment Glowing CTA -->
-      <a href="#appointment" onclick="scrollToAppointment()" id="navBookBtn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 hover:shadow-lg transition-all cursor-pointer">
+      <a href="#appointment" onclick="scrollToAppointment(event)" id="navBookBtn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 hover:shadow-lg transition-all cursor-pointer">
         <span class="material-symbols-outlined text-base">calendar_month</span>
         <span>Book<span class="hidden sm:inline"> Appointment</span></span>
       </a>
@@ -252,7 +255,7 @@
       <span class="material-symbols-outlined text-secondary text-base">call</span>
       <span>+92 344 0486119</span>
     </a>
-    <a href="#appointment" onclick="closeMobileMenu(); scrollToAppointment();" class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-md">
+    <a href="#appointment" onclick="closeMobileMenu(); scrollToAppointment(event);" class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-md">
       <span class="material-symbols-outlined text-base">calendar_month</span>
       <span>Book Appointment</span>
     </a>
@@ -358,7 +361,7 @@
 
         <!-- Aesthetic Action Buttons -->
         <div class="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
-          <a onclick="scrollToAppointment()" id="heroBookBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer">
+          <a onclick="scrollToAppointment(event)" id="heroBookBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#006591] via-[#0ea5e9] to-[#006b5f] text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer" href="#appointment">
             <span class="material-symbols-outlined text-xl">calendar_month</span>
             <span>Book Appointment</span>
           </a>
@@ -951,7 +954,7 @@
       </div>
 
       <!-- 3. Occlusal Rehabilitation -->
-      <div onclick="selectService('general')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
+      <div onclick="selectService('occlusal')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
         <div>
           <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-6 group-hover:bg-cyan-700 group-hover:text-white transition-colors duration-300">
             <span class="material-symbols-outlined text-3xl">balance</span>
@@ -1002,7 +1005,7 @@
       </div>
 
       <!-- 6. Cosmetic Dentistry -->
-      <div onclick="selectService('veneers')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
+      <div onclick="selectService('cosmetic')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
         <div>
           <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-6 group-hover:bg-cyan-700 group-hover:text-white transition-colors duration-300">
             <span class="material-symbols-outlined text-3xl">mood</span>
@@ -1036,7 +1039,7 @@
       </div>
 
       <!-- 8. Invisible Brackets & Clear Aligners -->
-      <div onclick="selectService('braces')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
+      <div onclick="selectService('aligners')" class="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between group cursor-pointer">
         <div>
           <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
             <span class="material-symbols-outlined text-3xl">visibility_off</span>
@@ -1154,7 +1157,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       
       <!-- Case 1 -->
-      <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
+      <div onclick="openCaseModal('Smile Realignment & Bite Fix', 'Direct in-clinic Before & After clinical outcome documented by our dental team.', 'assets/before-after-kot-addu.jpg', 'braces')" class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white cursor-pointer">
         <div class="relative h-60 bg-slate-50 flex items-center justify-center p-1.5 overflow-hidden">
           <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="Verified clinical Before and After result" src="assets/before-after-kot-addu.jpg"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shadow-md flex items-center gap-1">
@@ -1166,14 +1169,15 @@
             <p class="text-base font-bold text-slate-900">Smile Realignment & Bite Fix</p>
             <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Direct in-clinic Before & After clinical outcome documented by our dental team.</p>
           </div>
-          <span class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">verified</span> 100% In-Clinic Result
+          <span class="mt-4 text-xs font-bold text-emerald-700 flex items-center justify-between">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> 100% In-Clinic Result</span>
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">zoom_in</span>
           </span>
         </div>
       </div>
 
       <!-- Case 2 -->
-      <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
+      <div onclick="openCaseModal('Severe Impaction Aligned', 'Canine impaction alignment & full arch leveling with precision orthodontic appliances.', 'assets/orthodontics-braces-result.jpg', 'braces')" class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white cursor-pointer">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
           <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Orthodontic impaction and fixed braces alignment case" src="assets/orthodontics-braces-result.jpg"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
@@ -1185,14 +1189,15 @@
             <p class="text-base font-bold text-slate-900">Severe Impaction Aligned</p>
             <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Canine impaction alignment & full arch leveling with precision orthodontic appliances.</p>
           </div>
-          <span class="mt-4 text-xs font-bold text-secondary flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">check_circle</span> Proven Clinical Results
+          <span class="mt-4 text-xs font-bold text-secondary flex items-center justify-between">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> Proven Clinical Results</span>
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">zoom_in</span>
           </span>
         </div>
       </div>
 
       <!-- Case 3 -->
-      <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
+      <div onclick="openCaseModal('Broken Molar Restored', 'Single-visit rotary RCT + CAD/CAM monolithic zirconia crown.', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcMOoyFQ1EG3EDvX5-V72Ibmy3-6rvlEuS5SBwLtiz7wqpDzEIltaYLqEdqNZ06tPH7E8dzRhomiHQ_U9PS7pFOBZJKFvBYcNZov6o0XEZXM2sR2UTcMoB9s60he3O8MyNh1-x7orG45IGAV8KZpSsQTaBb_CbZz6rC2qCSCdUFxFftlIlRonu39DIuK0yHMgEEQJSp8uxltgjsDfXEH6LghvjMifck-J42b1FQmV3', 'crown')" class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white cursor-pointer">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
           <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Crown Restoration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcMOoyFQ1EG3EDvX5-V72Ibmy3-6rvlEuS5SBwLtiz7wqpDzEIltaYLqEdqNZ06tPH7E8dzRhomiHQ_U9PS7pFOBZJKFvBYcNZov6o0XEZXM2sR2UTcMoB9s60he3O8MyNh1-x7orG45IGAV8KZpSsQTaBb_CbZz6rC2qCSCdUFxFftlIlRonu39DIuK0yHMgEEQJSp8uxltgjsDfXEH6LghvjMifck-J42b1FQmV3"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
@@ -1204,14 +1209,15 @@
             <p class="text-base font-bold text-slate-900">Broken Molar Restored</p>
             <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Single-visit rotary RCT + CAD/CAM monolithic zirconia crown.</p>
           </div>
-          <span class="mt-4 text-xs font-bold text-secondary flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">check_circle</span> Full Functional Bite
+          <span class="mt-4 text-xs font-bold text-secondary flex items-center justify-between">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> Full Functional Bite</span>
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">zoom_in</span>
           </span>
         </div>
       </div>
 
       <!-- Case 4 -->
-      <div class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white">
+      <div onclick="openCaseModal('Stubborn Stain Removal', 'In-office 45-minute clinical laser session with shade guide verification.', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBJU6vW8a0EQ2WVKfVPUjm3PTrO8s7LnMnFoT5S6Gnyhu1H8q60ae-LWOF7d5x8THI4Sr0bNiv14KgGmMWBvaOO4C0OiNAIz_vSIxA2qrP7W72c-YULr-8wKWPv4j9AohKYSiexhLR_DYH6MEs0ivq6G2vIc9DiYLYtBpfLAEUYYumYo4S_EyrFAkvIJSwK_uhQazyNGlXBaruQRXDFoQlysxwosyJ1XuqcWZI5cXnC', 'whitening')" class="rounded-3xl overflow-hidden glass-card glass-card-hover flex flex-col group border border-white cursor-pointer">
         <div class="relative h-60 bg-slate-50 overflow-hidden">
           <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Laser Brightening" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJU6vW8a0EQ2WVKfVPUjm3PTrO8s7LnMnFoT5S6Gnyhu1H8q60ae-LWOF7d5x8THI4Sr0bNiv14KgGmMWBvaOO4C0OiNAIz_vSIxA2qrP7W72c-YULr-8wKWPv4j9AohKYSiexhLR_DYH6MEs0ivq6G2vIc9DiYLYtBpfLAEUYYumYo4S_EyrFAkvIJSwK_uhQazyNGlXBaruQRXDFoQlysxwosyJ1XuqcWZI5cXnC"/>
           <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
@@ -1223,8 +1229,9 @@
             <p class="text-base font-bold text-slate-900">Stubborn Stain Removal</p>
             <p class="text-xs text-slate-500 font-medium mt-1 leading-relaxed">In-office 45-minute clinical laser session with shade guide verification.</p>
           </div>
-          <span class="mt-4 text-xs font-bold text-secondary flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">check_circle</span> 7 Shades Lighter
+          <span class="mt-4 text-xs font-bold text-secondary flex items-center justify-between">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> 7 Shades Lighter</span>
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">zoom_in</span>
           </span>
         </div>
       </div>
@@ -1252,16 +1259,21 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       
-      <!-- Left: Interactive Form -->
+      <!-- Left: Interactive Form (Connected to Web3Forms + WhatsApp) -->
       <div class="lg:col-span-7 glass-card p-8 md:p-10 rounded-3xl shadow-xl border border-white/90">
-        <form class="space-y-6" id="dentalHubForm" onsubmit="handleAppointmentSubmit(event)">
+        <form class="space-y-6" id="dentalHubForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleAppointmentSubmit(event)">
+          <!-- Web3Forms Configuration -->
+          <input type="hidden" name="access_key" value="4ec9f1f1-70bd-48c8-92b2-63c224513d43"/>
+          <input type="hidden" name="subject" id="web3Subject" value="New Appointment Request - Dental Hub (Kot Addu)"/>
+          <input type="hidden" name="from_name" value="Dental Hub & dE VISAGE Website"/>
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;"/>
           
           <!-- Clinic Branch Selection inside Form -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Selected Clinic Portal *</label>
             <div class="relative">
               <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">apartment</span>
-              <select id="clinicSelect" onchange="switchClinic(this.value, true)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-sky-50/70 text-slate-900 font-bold text-sm border border-sky-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
+              <select id="clinicSelect" name="clinic" onchange="switchClinic(this.value, true)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-sky-50/70 text-slate-900 font-bold text-sm border border-sky-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
                 <option value="kot-addu">Dental Hub — Kot Addu (Main Commercial Area)</option>
                 <option value="multan">dE VISAGE — Multan (Shop 30, Metro Plaza, CMH Chowk)</option>
               </select>
@@ -1275,7 +1287,7 @@
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Patient Full Name *</label>
               <div class="relative">
                 <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">person</span>
-                <input id="patientName" class="w-full h-12 pl-11 pr-4 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="Patient's Name" required="" type="text"/>
+                <input id="patientName" name="patient_name" class="w-full h-12 pl-11 pr-4 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="Patient's Name" required="" type="text"/>
               </div>
             </div>
             <!-- Phone Number -->
@@ -1283,7 +1295,7 @@
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Phone / WhatsApp *</label>
               <div class="relative">
                 <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">call</span>
-                <input id="patientPhone" class="w-full h-12 pl-11 pr-4 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="03XX-XXXXXXX" required="" type="tel"/>
+                <input id="patientPhone" name="patient_phone" class="w-full h-12 pl-11 pr-4 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="03XX-XXXXXXX" required="" type="tel"/>
               </div>
             </div>
           </div>
@@ -1293,13 +1305,16 @@
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Treatment / Service *</label>
             <div class="relative">
               <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">medical_services</span>
-              <select id="serviceSelect" onchange="syncDoctorForService(this.value)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
+              <select id="serviceSelect" name="treatment" onchange="syncDoctorForService(this.value)" class="w-full h-12 pl-11 pr-10 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all appearance-none cursor-pointer">
                 <option value="general">Comprehensive Consultation & Digital Checkup</option>
                 <option value="rct">Root Canal Treatment (Single-Visit Rotary)</option>
                 <option value="crown">Zirconia Crown & Bridge</option>
-                <option value="braces">Fixed Orthodontic Braces / Clear Aligners</option>
+                <option value="occlusal">Occlusal Rehabilitation (Full Mouth Bite Rehab)</option>
+                <option value="veneers">Dental Veneers & Smile Design</option>
                 <option value="whitening">Laser Teeth Whitening</option>
-                <option value="veneers">Cosmetic Veneers & Smile Design</option>
+                <option value="cosmetic">Cosmetic Dentistry</option>
+                <option value="braces">Fixed Orthodontic Braces</option>
+                <option value="aligners">Invisible Brackets & Clear Aligners</option>
                 <option value="surgery">Oral & Maxillofacial Surgery / Wisdom Tooth</option>
               </select>
               <span class="material-symbols-outlined absolute right-3.5 top-3 text-slate-400 pointer-events-none">expand_more</span>
@@ -1316,19 +1331,23 @@
               </div>
               <span class="px-2.5 py-0.5 rounded-full bg-white text-primary border border-sky-200 text-[10px] font-bold uppercase flex-shrink-0">Role Assigned</span>
             </div>
-            <input type="hidden" id="assignedDoctorId" value="javaid"/>
+            <input type="hidden" id="assignedDoctorId" name="assigned_doctor_id" value="javaid"/>
+            <input type="hidden" id="assignedDoctorText" name="assigned_specialist" value="Dr. Muhammad Javaid Iqbal (Senior Dental Surgeon)"/>
           </div>
 
           <!-- Symptoms / Notes -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Symptoms or Specific Request (Optional)</label>
-            <textarea id="patientNotes" class="w-full h-24 p-3.5 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all resize-none" placeholder="Briefly describe your tooth ache, missing teeth, alignment concerns or question..."></textarea>
+            <textarea id="patientNotes" name="symptoms_notes" class="w-full h-24 p-3.5 rounded-xl bg-slate-50/80 text-slate-900 text-sm border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all resize-none" placeholder="Briefly describe your tooth ache, missing teeth, alignment concerns or question..."></textarea>
           </div>
 
+          <!-- Form Status Notice (if offline/error fallback) -->
+          <div id="formStatusAlert" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-900"></div>
+
           <!-- Submission Button -->
-          <button class="w-full h-13 py-3.5 rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer" type="submit">
-            <span class="material-symbols-outlined text-xl">send</span>
-            <span>Confirm & Request Appointment</span>
+          <button id="submitBookingBtn" class="w-full h-13 py-3.5 rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary text-white font-bold text-base shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed" type="submit">
+            <span id="submitBtnIcon" class="material-symbols-outlined text-xl">send</span>
+            <span id="submitBtnText">Confirm & Request Appointment</span>
           </button>
         </form>
 
@@ -1337,8 +1356,8 @@
           <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-3xl text-emerald-600">check_circle</span>
             <div>
-              <h4 class="text-lg font-bold text-emerald-900">Appointment Request Prepared!</h4>
-              <p class="text-xs text-emerald-700">Ready for instant confirmation via WhatsApp or Phone call.</p>
+              <h4 id="successHeading" class="text-lg font-bold text-emerald-900">Appointment Request Sent!</h4>
+              <p id="successSubheading" class="text-xs text-emerald-700">Your booking details have been submitted to the clinic via Web3Forms & ready for WhatsApp.</p>
             </div>
           </div>
           <div class="p-4 rounded-xl bg-white border border-emerald-100 text-sm space-y-2">
@@ -1349,9 +1368,9 @@
             <p><strong>Procedure:</strong> <span id="summaryService">-</span></p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a id="whatsappConfirmBtn" href="#" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-white font-bold text-sm shadow hover:opacity-95 transition-all">
+            <a id="whatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-white font-bold text-sm shadow hover:opacity-95 transition-all">
               <span class="material-symbols-outlined text-lg">chat</span>
-              <span>Send via WhatsApp (0344 0486119)</span>
+              <span>Also Send on WhatsApp</span>
             </a>
             <button onclick="resetBookingForm()" type="button" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors cursor-pointer">
               Book Another
@@ -1425,14 +1444,14 @@
         </div>
 
         <!-- Stylized Map Container -->
-        <div class="rounded-3xl overflow-hidden glass-card shadow-md relative border border-white/90">
-          <div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFfzhdc6IFG4Oz4TGNPZVH7bIy-DKIlac8RU1hM1JjaWno0k17mbxbeGqfhu9PKBEQsG6E5LXTyrFxDazDEh_N0xCxGhrTa5lnkW59_TdcaV-XNA82thFb2Y37OyIZjO1CrwJ5IexWCDA5dgSnP679YuUALZAboOMqMQnDMC632f2F6H4xcZH23EIaxG9FT2b5b1LbCiO86pg19le13UwOe86kUrnANAWpqit_9T6o')"></div>
-          <div class="p-4 bg-white/90 backdrop-blur-sm flex items-center justify-between gap-2">
+        <div onclick="document.getElementById('mapDirectionsLink').click()" class="rounded-3xl overflow-hidden glass-card shadow-md relative border border-white/90 cursor-pointer group">
+          <div class="w-full h-48 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFfzhdc6IFG4Oz4TGNPZVH7bIy-DKIlac8RU1hM1JjaWno0k17mbxbeGqfhu9PKBEQsG6E5LXTyrFxDazDEh_N0xCxGhrTa5lnkW59_TdcaV-XNA82thFb2Y37OyIZjO1CrwJ5IexWCDA5dgSnP679YuUALZAboOMqMQnDMC632f2F6H4xcZH23EIaxG9FT2b5b1LbCiO86pg19le13UwOe86kUrnANAWpqit_9T6o')"></div>
+          <div class="p-4 bg-white/90 backdrop-blur-sm flex items-center justify-between gap-2 relative z-10">
             <div class="flex items-center gap-2 min-w-0">
               <span class="material-symbols-outlined text-primary text-xl flex-shrink-0">directions</span>
               <span id="mapCaption" class="text-xs font-bold text-slate-900 truncate">Easily accessible in Central Kot Addu</span>
             </div>
-            <a id="mapDirectionsLink" class="px-3.5 py-1.5 rounded-full bg-sky-100 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors cursor-pointer flex-shrink-0" href="https://www.google.com/maps/search/?api=1&query=Dental+Hub+Kot+Addu" rel="noopener noreferrer" target="_blank">
+            <a id="mapDirectionsLink" onclick="event.stopPropagation()" class="px-3.5 py-1.5 rounded-full bg-sky-100 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors cursor-pointer flex-shrink-0" href="https://www.google.com/maps/search/?api=1&query=Dental+Hub+Kot+Addu" rel="noopener noreferrer" target="_blank">
               Open Directions
             </a>
           </div>
@@ -1492,6 +1511,8 @@
         <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors" href="#about">About Us</a>
         <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors" href="#doctors">Specialists</a>
         <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors" href="#services">Procedures & Care</a>
+        <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors" href="#results">Smile Results</a>
+        <a class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors" href="#contact">Contact & Timings</a>
       </div>
 
       <div class="flex flex-col gap-2">
@@ -1521,7 +1542,7 @@
       <div class="flex flex-col gap-2">
         <span class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">Quick Appointment</span>
         <p class="text-xs text-slate-400 mb-2 leading-relaxed">Need prompt assistance or specialist consultation? Reserve your slot today.</p>
-        <a onclick="scrollToAppointment()" class="inline-block text-center px-4 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold hover:shadow-lg hover:shadow-sky-500/25 transition-all cursor-pointer" href="#appointment">
+        <a onclick="scrollToAppointment(event)" class="inline-block text-center px-4 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold hover:shadow-lg hover:shadow-sky-500/25 transition-all cursor-pointer" href="#appointment">
           Schedule Visit
         </a>
       </div>
@@ -1534,6 +1555,33 @@
     </div>
   </div>
 </footer>
+
+<!-- Smile Case Lightbox Preview Modal -->
+<div id="caseModal" onclick="closeCaseModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
+  <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">
+    <div class="relative bg-slate-100 max-h-[60vh] overflow-hidden flex items-center justify-center">
+      <img id="caseModalImg" src="" alt="Clinical Case Preview" class="w-full h-full max-h-[60vh] object-contain"/>
+      <button type="button" onclick="closeCaseModal()" aria-label="Close Preview" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-slate-800 hover:bg-white shadow-md flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div>
+        <h4 id="caseModalTitle" class="text-lg font-extrabold text-slate-900"></h4>
+        <p id="caseModalDesc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="caseModalBookBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-lg">calendar_month</span>
+          <span>Book Similar Treatment</span>
+        </button>
+        <button type="button" onclick="closeCaseModal()" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 // ================= DUAL CLINIC PORTAL DATA & SWITCHING =================
@@ -1810,6 +1858,10 @@ function switchClinic(clinicId, fromForm) {
 
   // Appointment Form & Contact Info
   document.getElementById('appointmentSubtitle').textContent = data.appointmentSubtitle;
+  const web3Subj = document.getElementById('web3Subject');
+  if (web3Subj) {
+    web3Subj.value = `New Appointment Request - ${data.plainName}`;
+  }
   const clinicSelect = document.getElementById('clinicSelect');
   if (clinicSelect && clinicSelect.value !== clinicId) {
     clinicSelect.value = clinicId;
@@ -1851,8 +1903,17 @@ function switchClinic(clinicId, fromForm) {
   }
 }
 
-// Smooth scroll to appointment and focus name input
-function scrollToAppointment() {
+// Smooth scroll to appointment, ensure form is visible, and focus name input
+function scrollToAppointment(event) {
+  if (event) event.preventDefault();
+  const form = document.getElementById('dentalHubForm');
+  const successCard = document.getElementById('bookingSuccessCard');
+  if (form && form.classList.contains('hidden')) {
+    form.classList.remove('hidden');
+  }
+  if (successCard && !successCard.classList.contains('hidden')) {
+    successCard.classList.add('hidden');
+  }
   const el = document.getElementById('appointment');
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' });
@@ -1868,9 +1929,11 @@ function setAssignedDoctorById(docId) {
   const options = CLINIC_DATA[activeClinicId]?.doctorsOptions || [];
   const match = options.find(opt => opt.value === docId) || options[0];
   if (!match) return;
-  const hiddenInput = document.getElementById('assignedDoctorId');
+  const hiddenId = document.getElementById('assignedDoctorId');
+  const hiddenText = document.getElementById('assignedDoctorText');
   const labelEl = document.getElementById('assignedDoctorLabel');
-  if (hiddenInput) hiddenInput.value = match.value;
+  if (hiddenId) hiddenId.value = match.value;
+  if (hiddenText) hiddenText.value = match.text;
   if (labelEl) labelEl.textContent = match.text;
 }
 
@@ -1878,11 +1941,11 @@ function syncDoctorForService(serviceId) {
   let docId = 'javaid';
   if (activeClinicId === 'multan') {
     if (serviceId === 'surgery') docId = 'samar';
-    else if (serviceId === 'braces') docId = 'ahsan';
-    else if (serviceId === 'rct' || serviceId === 'crown' || serviceId === 'veneers' || serviceId === 'whitening') docId = 'romana';
+    else if (serviceId === 'braces' || serviceId === 'aligners') docId = 'ahsan';
+    else if (['rct', 'crown', 'veneers', 'whitening', 'cosmetic'].includes(serviceId)) docId = 'romana';
     else docId = 'malghani';
   } else {
-    if (serviceId === 'braces') docId = 'ahsan';
+    if (serviceId === 'braces' || serviceId === 'aligners') docId = 'ahsan';
     else if (serviceId === 'surgery') docId = 'samar';
     else docId = 'javaid';
   }
@@ -1909,8 +1972,35 @@ function selectService(serviceId) {
   scrollToAppointment();
 }
 
-// Handle appointment submission with WhatsApp integration
-function handleAppointmentSubmit(event) {
+// Smile Case Lightbox Modal
+function openCaseModal(title, desc, imgSrc, serviceId) {
+  const modal = document.getElementById('caseModal');
+  if (!modal) return;
+  document.getElementById('caseModalTitle').textContent = title;
+  document.getElementById('caseModalDesc').textContent = desc;
+  document.getElementById('caseModalImg').src = imgSrc;
+  const bookBtn = document.getElementById('caseModalBookBtn');
+  if (bookBtn) {
+    bookBtn.onclick = () => {
+      closeCaseModal();
+      selectService(serviceId || 'general');
+    };
+  }
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCaseModal() {
+  const modal = document.getElementById('caseModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+// Handle appointment submission via Web3Forms API + WhatsApp confirmation link
+async function handleAppointmentSubmit(event) {
   event.preventDefault();
   const clinicName = CLINIC_DATA[activeClinicId].plainName;
   const name = document.getElementById('patientName').value.trim();
@@ -1921,6 +2011,16 @@ function handleAppointmentSubmit(event) {
   const servText = servSelect.options[servSelect.selectedIndex].text;
   const notes = document.getElementById('patientNotes').value.trim();
 
+  const submitBtn = document.getElementById('submitBookingBtn');
+  const submitBtnText = document.getElementById('submitBtnText');
+  const submitBtnIcon = document.getElementById('submitBtnIcon');
+  const alertBox = document.getElementById('formStatusAlert');
+
+  if (alertBox) alertBox.classList.add('hidden');
+  if (submitBtn) submitBtn.disabled = true;
+  if (submitBtnIcon) submitBtnIcon.textContent = 'hourglass_top';
+  if (submitBtnText) submitBtnText.textContent = 'Sending Request...';
+
   // Populate summary card
   document.getElementById('summaryClinic').textContent = clinicName;
   document.getElementById('summaryName').textContent = name || 'Valued Patient';
@@ -1928,7 +2028,7 @@ function handleAppointmentSubmit(event) {
   document.getElementById('summaryDoctor').textContent = docText;
   document.getElementById('summaryService').textContent = servText;
 
-  // Prepare WhatsApp message
+  // Prepare WhatsApp confirmation URL
   let msg = `*Appointment Request - ${encodeURIComponent(clinicName)}*%0A` +
             `----------------------------------%0A` +
             `*🏥 Clinic:* ${encodeURIComponent(clinicName)}%0A` +
@@ -1939,8 +2039,49 @@ function handleAppointmentSubmit(event) {
   if (notes) {
     msg += `%0A*📝 Symptoms/Notes:* ${encodeURIComponent(notes)}`;
   }
-  
   document.getElementById('whatsappConfirmBtn').href = `https://wa.me/923440486119?text=${msg}`;
+
+  // Submit to Web3Forms API
+  let web3Success = false;
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: '4ec9f1f1-70bd-48c8-92b2-63c224513d43',
+        subject: `New Appointment Request - ${clinicName}`,
+        from_name: 'Dental Hub & dE VISAGE Website',
+        Clinic: clinicName,
+        'Patient Name': name,
+        'Phone / WhatsApp': phone,
+        'Treatment / Service': servText,
+        'Assigned Specialist': docText,
+        'Symptoms / Notes': notes || 'None provided',
+        botcheck: ''
+      })
+    });
+    const result = await response.json();
+    web3Success = Boolean(response.ok && result.success);
+  } catch (err) {
+    web3Success = false;
+  }
+
+  if (submitBtn) submitBtn.disabled = false;
+  if (submitBtnIcon) submitBtnIcon.textContent = 'send';
+  if (submitBtnText) submitBtnText.textContent = 'Confirm & Request Appointment';
+
+  const successHeading = document.getElementById('successHeading');
+  const successSubheading = document.getElementById('successSubheading');
+  if (web3Success) {
+    if (successHeading) successHeading.textContent = 'Appointment Request Sent Successfully!';
+    if (successSubheading) successSubheading.textContent = 'Your request has been emailed directly to our clinic team. You can also message us on WhatsApp below.';
+  } else {
+    if (successHeading) successHeading.textContent = 'Appointment Details Ready!';
+    if (successSubheading) successSubheading.textContent = 'Please click "Also Send on WhatsApp" below to confirm immediately (or check internet connection).';
+  }
 
   document.getElementById('dentalHubForm').classList.add('hidden');
   document.getElementById('bookingSuccessCard').classList.remove('hidden');
@@ -1974,6 +2115,14 @@ function resetBookingForm() {
   document.getElementById('bookingSuccessCard').classList.add('hidden');
   scrollToAppointment();
 }
+
+// Close modals/drawer on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeCaseModal();
+    closeMobileMenu();
+  }
+});
 
 // Initialize URL param/hash if linked directly to Multan
 document.addEventListener('DOMContentLoaded', () => {
